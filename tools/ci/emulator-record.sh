@@ -5,7 +5,7 @@
 set -uo pipefail
 adb wait-for-device
 adb install -r apk/app-debug.apk
-adb reverse tcp:8081 tcp:8300
+adb reverse tcp:8300 tcp:8300
 # Bundle Mode writes worklet modules on the fly; Metro may need a second request to index them.
 for i in 1 2 3; do
   curl -s -o /dev/null --max-time 600 "http://localhost:8300/index.bundle?platform=android&dev=true&minify=false" && break

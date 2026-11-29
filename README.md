@@ -23,6 +23,6 @@ start-all.sh    starts every server on the harness ports (never 3000 / 8000)
 1. Keys: `backend/.env` and `MyCopilotApp/.env` with `OPENAI_API_KEY=...` (see `.env.example`).
 2. `cd MyCopilotApp && npm install`, `cd backend && uv sync`, `cd autorecorder && npm install`.
 3. Start an Android emulator (x86_64), then `bash tools/build-apk.sh` (builds and installs the debug APK).
-4. `bash start-all.sh` (Metro 8300 with `adb reverse tcp:8081 tcp:8300`, runtimes 8301/8302, agents 8303, mirror 8309).
+4. `bash start-all.sh` (Metro 8300 with `adb reverse tcp:8300 tcp:8300`, runtimes 8301/8302, agents 8303, mirror 8309).
 5. Open a page: `adb shell am start -a android.intent.action.VIEW -d copilotqa://page/<id> com.mycopilotapp`.
 6. Probe one page: `cd autorecorder && npx tsx ../.qa/tools/probe.mts <id> --parallel 1`. Film a ✅ page: `npm run record -- --pages=<id>`.

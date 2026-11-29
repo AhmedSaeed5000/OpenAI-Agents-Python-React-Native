@@ -19,7 +19,7 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 ## This harness
 
 - Ports (never 3000 / 8000):
-  - **8300**: Metro (React Native dev server; the device reaches it with adb reverse tcp:8081 tcp:8300)
+  - **8300**: Metro (React Native dev server; the debug APK is built with reactNativeDevServerPort=8300, so the emulator reaches it at 10.0.2.2:8300)
   - **8301**: quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent)
   - **8302**: page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent
   - **8303**: Python agent server (backend/agent_server.py)

@@ -51,6 +51,7 @@ export async function adb(args: string[], timeoutMs = 30_000): Promise<string> {
 export interface UiNode {
   text: string;
   desc: string;
+  rid: string;
   cls: string;
   clickable: boolean;
   x1: number;
@@ -77,6 +78,7 @@ export async function dumpUi(): Promise<UiNode[]> {
         nodes.push({
           text: attr(m[0], 'text'),
           desc: attr(m[0], 'content-desc'),
+          rid: attr(m[0], 'resource-id'),
           cls: attr(m[0], 'class'),
           clickable: attr(m[0], 'clickable') === 'true',
           x1: +b[1], y1: +b[2], x2: +b[3], y2: +b[4],
@@ -193,7 +195,7 @@ export async function waitForSettledReply(before: Set<string>, prompt: string, c
     await sleep(2000);
     nodes = await dumpUi();
     if (redBox(nodes)) return { added, nodes };
-    added = screenText(nodes).filter((t) => !before.has(t) && t !== prompt && !/^(Send|Replying\.\.\.|Stop)$/i.test(t));
+    added = screenText(nodes).filter((t) => !before.has(t) && t !== prompt && !/^(Send|↑|Replying\.\.\.|Stop)$/i.test(t));
     const sig = screenText(nodes).join('\n');
     if (added.length && sig === last) {
       if (++still >= 3) break;
@@ -234,7 +236,13 @@ async function tapComposer(page: Page, nodes: UiNode[]): Promise<boolean> {
 
 async function tapSend(page: Page): Promise<void> {
   const nodes = await dumpUi();
-  const send = findNode(nodes, /^Send$/i) ?? findNode(nodes, (n) => /send/i.test(n.desc));
+  // The quickstart-style chats label it "Send"; the rendered CopilotChat from /components draws "↑"
+  // with testID "send-button" (resource-id on Android).
+  const send =
+    findNode(nodes, /^Send$/i) ??
+    findNode(nodes, (n) => /send-button/.test(n.rid)) ??
+    findNode(nodes, /^↑$/) ??
+    findNode(nodes, (n) => /send/i.test(n.desc));
   if (send) await tapNode(page, send);
   else await adb(['shell', 'input', 'keyevent', '66']); // no labelled button: Enter
 }
