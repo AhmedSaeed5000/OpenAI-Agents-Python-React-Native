@@ -13,7 +13,7 @@
 // The device stream starts with the first viewer and stops 20 s after the last one leaves.
 // screenrecord stops by itself after 180 s; it is restarted at once (the last frame stays on screen).
 // Needs adb (ANDROID_HOME/platform-tools or PATH) and ffmpeg (PATH or ~/ffmpeg-static).
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { createServer } from "node:http";
 import { homedir } from "node:os";
@@ -21,15 +21,26 @@ import { join } from "node:path";
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, ...v] = a.replace(/^--/, "").split("="); return [k, v.join("=") || true]; }));
 const PORT = Number(args.port || process.env.MIRROR_PORT || 8309);
-const SIZE = process.env.MIRROR_SIZE || "540x1200"; // half of a 1080x2400 screen
+// Stream size: MIRROR_SIZE, else half the device's own size (adb shell wm size), else 540x1200.
+let SIZE = process.env.MIRROR_SIZE || "540x1200";
+function deviceSize() {
+  if (process.env.MIRROR_SIZE) return;
+  try {
+    const out = execFileSync(adbPath(), [...SERIAL, "shell", "wm", "size"], { timeout: 10000, encoding: "utf8" });
+    const m = /(\d+)x(\d+)\s*$/.exec(out.trim().split(/\r?\n/).pop() || "");
+    if (m) SIZE = `${Math.round(+m[1] / 4) * 2}x${Math.round(+m[2] / 4) * 2}`;
+  } catch {}
+}
+// Looked up on every stream start, not once: in CI the mirror starts before ffmpeg is installed.
 const exe = (name, dirs) => {
   const ext = process.platform === "win32" ? ".exe" : "";
-  for (const d of dirs) if (d && existsSync(join(d, name + ext))) return join(d, name + ext);
-  return name;
+  const path = (process.env.PATH || "").split(process.platform === "win32" ? ";" : ":");
+  for (const d of [...dirs, ...path]) if (d && existsSync(join(d, name + ext))) return join(d, name + ext);
+  return null;
 };
 const SDK = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT || "";
-const ADB = exe("adb", [SDK && join(SDK, "platform-tools")]);
-const FFMPEG = exe("ffmpeg", [join(homedir(), "ffmpeg-static")]);
+const adbPath = () => exe("adb", [SDK && join(SDK, "platform-tools")]) || "adb";
+const ffmpegPath = () => exe("ffmpeg", [join(homedir(), "ffmpeg-static")]);
 const SERIAL = process.env.ANDROID_SERIAL ? ["-s", process.env.ANDROID_SERIAL] : [];
 
 const AUD = Buffer.from([0, 0, 0, 1, 9, 0xf0]); // H.264 access unit delimiter
@@ -53,6 +64,12 @@ function startStream() {
   // parser only emits a frame once the next start code arrives, and screenrecord sends nothing while
   // the screen is still, so an access-unit delimiter is written once the stream pauses: the last
   // frame shows at once instead of when the screen next changes.
+  deviceSize();
+  const FFMPEG = ffmpegPath();
+  if (!FFMPEG) {
+    console.error("ffmpeg not found (PATH or ~/ffmpeg-static): no device stream yet");
+    return;
+  }
   ff = spawn(FFMPEG, ["-loglevel", "error", "-threads", "1", "-flags", "low_delay", "-probesize", "32",
     "-analyzeduration", "0", "-f", "h264", "-i", "pipe:0", "-f", "image2pipe", "-vcodec", "mjpeg", "-pix_fmt", "yuvj420p", "-q:v", "3", "pipe:1"],
     { stdio: ["pipe", "pipe", "inherit"] });
@@ -68,11 +85,13 @@ function startStream() {
       for (const c of clients) send(c, last);
     }
   });
+  ff.on("error", (e) => console.error(`ffmpeg: ${e.message}`));
   ff.on("exit", () => { ff = null; if (rec) rec.kill(); });
   ff.stdin.on("error", () => {});
   const record = () => {
     if (stopping || !ff) return;
-    rec = spawn(ADB, [...SERIAL, "exec-out", "screenrecord", "--output-format=h264", `--size=${SIZE}`,
+    const started = Date.now();
+    rec = spawn(adbPath(), [...SERIAL, "exec-out", "screenrecord", "--output-format=h264", `--size=${SIZE}`,
       "--bit-rate=8000000", "--time-limit=180", "-"], { stdio: ["ignore", "pipe", "ignore"] });
     let idle;
     rec.stdout.on("data", (d) => {
@@ -80,7 +99,9 @@ function startStream() {
       clearTimeout(idle);
       idle = setTimeout(() => ff?.stdin.write(AUD), 200); // a frame can arrive in chunks; 200 ms never splits one
     });
-    rec.on("exit", () => { rec = null; setTimeout(record, stopping ? 0 : 300); });
+    rec.on("error", (e) => console.error(`adb: ${e.message}`));
+    // screenrecord stops itself after 180 s: restart at once. A quick exit (no device yet): back off.
+    rec.on("exit", () => { rec = null; setTimeout(record, stopping ? 0 : Date.now() - started < 3000 ? 2000 : 300); });
   };
   record();
 }
@@ -92,8 +113,7 @@ function stopStream() {
   ff?.kill();
 }
 
-const [W, H] = SIZE.split("x").map(Number);
-const page = (title) => `<!doctype html><html><head><meta charset="utf-8"><title>${title}</title>
+const page = (title, [W, H] = SIZE.split("x").map(Number)) => `<!doctype html><html><head><meta charset="utf-8"><title>${title}</title>
 <style>
 html,body{margin:0;height:100%;background:#202124;overflow:hidden;font:13px "Segoe UI",system-ui,sans-serif;color:#e8eaed}
 .win{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#2b2c2f;border:1px solid #3c4043;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
@@ -107,6 +127,8 @@ html,body{margin:0;height:100%;background:#202124;overflow:hidden;font:13px "Seg
 <pre id="reply"></pre>
 </body></html>`;
 
+process.on("uncaughtException", (e) => console.error(`mirror: ${e.stack || e}`)); // a dead mirror fails every page
+
 createServer((req, res) => {
   const url = new URL(req.url, "http://x");
   if (url.pathname === "/health") { res.writeHead(200, { "content-type": "text/plain" }); res.end("ok"); return; }
@@ -119,6 +141,7 @@ createServer((req, res) => {
     clients.add(res);
     clearTimeout(idleTimer);
     startStream();
+    if (!ff) { res.end(); clients.delete(res); return; }
     if (last) send(res, last);
     req.on("close", () => {
       clients.delete(res);
@@ -129,7 +152,7 @@ createServer((req, res) => {
   if (url.pathname === "/favicon.ico") { res.writeHead(204); res.end(); return; }
   res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
   res.end(page("Android Emulator"));
-}).listen(PORT, () => console.log(`device mirror on http://localhost:${PORT} (adb: ${ADB}, ffmpeg: ${FFMPEG})`));
+}).listen(PORT, () => console.log(`device mirror on http://localhost:${PORT} (adb: ${adbPath()}, ffmpeg: ${ffmpegPath() ?? "not found yet"})`));
 
 process.on("SIGTERM", () => { stopStream(); process.exit(0); });
 process.on("SIGINT", () => { stopStream(); process.exit(0); });

@@ -25,7 +25,14 @@ import { sleep } from '../core/overlays/human';
 
 const run = promisify(execFile);
 export const APP_PACKAGE = process.env.APP_PACKAGE || 'com.mycopilotapp';
-const SCREEN = { w: 1080, h: 2400 };
+let SCREEN: { w: number; h: number } | null = null;
+/** The device's screen size (adb shell wm size), read once. */
+async function screenSize(): Promise<{ w: number; h: number }> {
+  if (SCREEN) return SCREEN;
+  const m = /(\d+)x(\d+)\s*$/.exec((await adb(['shell', 'wm', 'size']).catch(() => '')).trim());
+  SCREEN = m ? { w: +m[1], h: +m[2] } : { w: 1080, h: 2400 };
+  return SCREEN;
+}
 
 function adbPath(): string {
   const sdk = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT;
@@ -109,7 +116,8 @@ export async function waitForNode(
 async function toWindow(page: Page, x: number, y: number): Promise<{ x: number; y: number } | null> {
   const box = await page.locator('#device').boundingBox().catch(() => null);
   if (!box) return null;
-  return { x: box.x + (x / SCREEN.w) * box.width, y: box.y + (y / SCREEN.h) * box.height };
+  const sc = await screenSize();
+  return { x: box.x + (x / sc.w) * box.width, y: box.y + (y / sc.h) * box.height };
 }
 
 /** Taps a node: the cursor glides to it on the window and clicks, then the device gets the tap. */

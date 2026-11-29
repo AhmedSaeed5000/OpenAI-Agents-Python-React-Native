@@ -100,7 +100,7 @@ export const PROJECT: ProjectConfig = {
   demoSuffix: '',
 
   // A cold Metro bundle and gpt replies take a while.
-  timeouts: { demoNavMs: 60_000, chatReadyMs: 60_000, replyStartMs: 120_000, replyStreamMs: 120_000 },
+  timeouts: { demoNavMs: 60_000, chatReadyMs: 180_000, replyStartMs: 120_000, replyStreamMs: 120_000 },
 
   // Nothing to warm in a browser: the app talks to the runtime from the device.
   runtimeWarmPath: '',
