@@ -8,7 +8,7 @@ const SLOTS = [
 ];
 
 export function useMeetingApproval() {
-  useHumanInTheLoop({ // [!code highlight:7]
+  useHumanInTheLoop({
     name: "schedule_meeting",
     description: "Ask the user to pick a meeting time.",
     parameters: z.object({

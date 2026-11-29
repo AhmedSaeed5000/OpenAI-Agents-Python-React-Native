@@ -8,13 +8,13 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { useAgent, useCopilotKit } from "@copilotkit/react-native/headless"; // [!code highlight]
+import { useAgent, useCopilotKit } from "@copilotkit/react-native/headless";
 
 export function ChatScreen() {
   const [inputText, setInputText] = useState("");
   const flatListRef = useRef<FlatList>(null);
 
-  const { copilotkit } = useCopilotKit(); // [!code highlight:2]
+  const { copilotkit } = useCopilotKit();
   const { agent } = useAgent({ agentId: "default" });
 
   const messages = agent?.messages ?? [];
@@ -40,12 +40,12 @@ export function ChatScreen() {
     if (!text || isLoading || !agent) return;
 
     setInputText("");
-    agent.addMessage({ // [!code highlight:5]
+    agent.addMessage({
       id: `user-${Date.now()}`,
       role: "user",
       content: text,
     });
-    await copilotkit.runAgent({ agent }); // [!code highlight]
+    await copilotkit.runAgent({ agent });
   }, [inputText, isLoading, agent, copilotkit]);
 
   return (

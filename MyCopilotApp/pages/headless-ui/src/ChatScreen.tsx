@@ -44,7 +44,7 @@ function toRows(messages: Message[]): Row[] {
 export function ChatScreen() {
   const { copilotkit } = useCopilotKit();
   const { agent } = useAgent({ agentId: "default" });
-  const renderToolCall = useRenderToolCall(); // [!code highlight]
+  const renderToolCall = useRenderToolCall();
   const { suggestions } = useSuggestions({ agentId: "default" });
   const [input, setInput] = useState("");
 
@@ -77,7 +77,7 @@ export function ChatScreen() {
         contentContainerStyle={{ padding: 12, gap: 8 }}
         renderItem={({ item }) => {
           if (item.kind === "tool") {
-            return ( // [!code highlight:7]
+            return (
               renderToolCall({
                 toolCall: item.toolCall,
                 toolMessage: toolResults.get(item.toolCall.id),

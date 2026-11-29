@@ -2,7 +2,7 @@ import { ActivityIndicator, ScrollView, Text, View } from "react-native";
 import { useAgent, UseAgentUpdate } from "@copilotkit/react-native/headless";
 
 export function DocumentView() {
-  const { agent } = useAgent({ // [!code highlight:4]
+  const { agent } = useAgent({
     agentId: "default",
     updates: [UseAgentUpdate.OnStateChanged, UseAgentUpdate.OnRunStatusChanged],
   });

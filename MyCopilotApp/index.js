@@ -1,4 +1,4 @@
-import "react-native-get-random-values"; // [!code highlight:2] secure RNG — must be first
+import "react-native-get-random-values"; // secure RNG — must be first
 import "@copilotkit/react-native/polyfills";
 
 import { AppRegistry } from "react-native";

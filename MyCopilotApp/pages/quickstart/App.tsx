@@ -1,4 +1,4 @@
-import { CopilotKitProvider } from "@copilotkit/react-native/headless"; // [!code highlight]
+import { CopilotKitProvider } from "@copilotkit/react-native/headless";
 import { Platform } from "react-native";
 import { ChatScreen } from "./src/ChatScreen";
 
@@ -9,7 +9,7 @@ const runtimeUrl =
 
 export default function App() {
   return (
-    <CopilotKitProvider runtimeUrl={runtimeUrl}> {/* [!code highlight] */}
+    <CopilotKitProvider runtimeUrl={runtimeUrl}>
       <ChatScreen />
     </CopilotKitProvider>
   );

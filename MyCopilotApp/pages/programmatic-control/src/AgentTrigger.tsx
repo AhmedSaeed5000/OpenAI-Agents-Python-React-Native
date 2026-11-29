@@ -8,14 +8,14 @@ export function AgentTrigger({ agentId }: { agentId: string }) {
   const run = async () => {
     if (agent.isRunning) return;
 
-    agent.addMessage({ // [!code highlight:5]
+    agent.addMessage({
       id: `user-${Date.now()}`,
       role: "user",
       content: "Summarize the latest sales data",
     });
 
     try {
-      await copilotkit.runAgent({ agent }); // [!code highlight]
+      await copilotkit.runAgent({ agent });
     } catch (error) {
       console.error("CopilotKit runAgent failed:", error);
     }

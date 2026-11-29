@@ -8,7 +8,7 @@ type NotesState = {
 };
 
 export function NotesCard() {
-  const { agent } = useAgent({ // [!code highlight:4]
+  const { agent } = useAgent({
     agentId: "default",
     updates: [UseAgentUpdate.OnStateChanged],
   });

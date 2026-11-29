@@ -6,7 +6,7 @@ import { z } from "zod";
 export function TaskScreen() {
   const [filter, setFilter] = useState<"all" | "open" | "done">("all");
 
-  useFrontendTool({ // [!code highlight:11]
+  useFrontendTool({
     name: "filter_tasks",
     description: "Filter the visible task list by status.",
     parameters: z.object({

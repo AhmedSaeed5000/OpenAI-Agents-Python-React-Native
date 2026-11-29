@@ -77,9 +77,12 @@ function MessageList() {
 
 export function ChatScreen() {
   return (
-    <CopilotChat agentId="default" attachments={attachments}> {/* [!code highlight] */} {/* CHANGED: the callout's object ("Pass this object as the attachments prop in the samples below"); expo-file-system is 19+ here */}
+    // CHANGED: attachments = the callout's object ("Pass this object as the attachments prop in the samples
+    // below"): expo-file-system is 19+ here.
+    <CopilotChat agentId="default" attachments={attachments}>
       {/* Your message list goes here. */}
-      <MessageList /> {/* ADDED: the page leaves the list to the reader; minimal list from useCopilotChatContext */}
+      {/* ADDED: the page leaves the list to the reader; minimal list from useCopilotChatContext */}
+      <MessageList />
       <Composer />
     </CopilotChat>
   );

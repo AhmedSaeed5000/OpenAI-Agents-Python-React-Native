@@ -10,7 +10,7 @@ export function ProfileScreen({
   timezone: string;
   recentActivity: string[];
 }) {
-  useAgentContext({ // [!code highlight:4]
+  useAgentContext({
     description: "The signed-in user's name and timezone",
     value: { userName, timezone },
   });

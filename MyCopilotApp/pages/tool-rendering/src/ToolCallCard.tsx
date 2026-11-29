@@ -2,7 +2,7 @@ import { ActivityIndicator, Text, View } from "react-native";
 import { useRenderTool } from "@copilotkit/react-native/headless";
 
 export function useToolCallCards() {
-  useRenderTool( // [!code highlight:14]
+  useRenderTool(
     {
       name: "*",
       render: ({ name, status, result }) => (

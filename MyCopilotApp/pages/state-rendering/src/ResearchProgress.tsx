@@ -9,7 +9,7 @@ type ResearchState = {
 };
 
 export function ResearchProgress() {
-  const { agent } = useAgent({ // [!code highlight:4]
+  const { agent } = useAgent({
     agentId: "researcher",
     updates: [UseAgentUpdate.OnStateChanged, UseAgentUpdate.OnRunStatusChanged],
   });
