@@ -8,7 +8,7 @@ Only working pages (status ✅ in `assignment.json`) are filmed. A page that is 
 - Scroll with the real mouse wheel. Move the cursor with the human glide helpers.
 - **Never inject anything onto the page:** no boxes, outlines, captions, labels or arrows.
 - Chat prompts in the demo are typed at a human pace.
-- **React Native emulator:** the demo segment is the emulator screen, shown in the recorder's browser by the harness's device mirror (`tools/device-mirror.mjs`); every tap is the cursor gliding to that spot on the screen, then `adb shell input tap`. The chat prompt is pasted in one go (one adb `input text`, via `pastePrompt()` in `actions/android.actions.ts`). `ANDROID_TYPE=human` switches to per-character pacing.
+- **React Native emulator:** the demo segment is the emulator screen, shown in the recorder's browser by the harness's device mirror (`actions/android-mirror.ts`, started by `npm run record`); every tap is the cursor gliding to that spot on the screen, then `adb shell input tap`. The chat prompt is pasted in one go (one adb `input text`, via `pastePrompt()` in `actions/android.actions.ts`). `ANDROID_TYPE=human` switches to per-character pacing.
 
 ## AUTORECORDER §3. What a clip shows
 Three segments, in this order, and the clip ends after the demo:

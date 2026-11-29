@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "record": "tsx cli.ts",
-    "record:list": "tsx cli.ts --list",
+    "record": "tsx scripts/record-android.ts",
+    "record:list": "tsx scripts/record-android.ts --list",
     "doctor": "node scripts/write-versions.mjs && tsx cli.ts --doctor",
     "doctor:online": "node scripts/write-versions.mjs && tsx cli.ts --doctor --online",
     "manifest": "tsx manifest.ts",
@@ -14,7 +14,9 @@
     "test": "node --import tsx --test test/*.test.ts",
     "core:check": "node scripts/core-manifest.mjs --check",
     "core:write": "node scripts/core-manifest.mjs --write",
-    "check": "npm run typecheck && npm test && npm run core:check"
+    "check": "npm run typecheck && npm test && npm run core:check",
+    "mirror": "tsx scripts/mirror.ts",
+    "probe": "tsx ../tools/probe-android.mts"
   },
   "dependencies": {
     "@xterm/xterm": "^6.0.0",

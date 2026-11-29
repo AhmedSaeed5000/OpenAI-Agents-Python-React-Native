@@ -87,14 +87,15 @@ export const PROJECT: ProjectConfig = {
 
   docBaseUrl: 'https://docs.copilotkit.ai/react-native/openai-agents-python',
 
-  // The demo window: tools/device-mirror.mjs shows the Android emulator's screen at this origin (the
-  // route is the page id; actions/android.actions.ts opens that page's screen on the device).
+  // The demo window: the device mirror (actions/android-mirror.ts), started by `npm run record` itself
+  // (and by tools/probe-android.mts). Route `?page=<id>`; actions/android.actions.ts opens that page's
+  // screen on the emulator (ANDROID_SERIAL, default emulator-5554) by deep link.
   frontendUrl: process.env.FRONTEND_URL || 'http://localhost:8309',
   // The quickstart's Copilot Runtime (MyCopilotApp/server.ts). Health: its /info route.
   backendUrl: process.env.BACKEND_URL || 'http://localhost:8301',
   backendHealthPath: '/api/copilotkit/info',
 
-  frontendStartCmd: 'bash start-all.sh   (device mirror: node tools/device-mirror.mjs, port 8309; Metro 8300)',
+  frontendStartCmd: 'npm run record starts the device mirror on :8309 itself; emulator + app: bash start-all.sh',
   backendStartCmd: 'bash start-all.sh   (runtime: cd MyCopilotApp && PORT=8301 npx tsx server.ts)',
 
   demoSuffix: '',

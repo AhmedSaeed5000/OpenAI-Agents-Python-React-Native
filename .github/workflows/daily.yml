@@ -446,7 +446,7 @@ jobs:
           mkdir -p logs
           # NO_EMU skips every adb/emulator call (its ANDROID_HOME default is Windows-only).
           NO_EMU=1 nohup bash start-all.sh > logs/start-all.log 2>&1 &
-          for hp in 8300/status 8301/api/copilotkit/info 8302/ 8303/docs 8309/health; do
+          for hp in 8300/status 8301/api/copilotkit/info 8302/ 8303/docs; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
             for i in $(seq 1 60); do

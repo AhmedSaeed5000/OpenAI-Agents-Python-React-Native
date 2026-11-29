@@ -1,8 +1,9 @@
 /**
  * One entry per tested page of https://docs.copilotkit.ai/react-native/openai-agents-python, in sidebar
  * order (in-content pages last). docUrl, demoUrl and the filename are derived from project.config.ts.
- * The route is the page id: actions/android.actions.ts opens that page's screen on the emulator
- * (copilotqa://page/<id>) and the demo window (tools/device-mirror.mjs) shows it.
+ * The route is the mirror's query (`?page=<id>`): actions/android.actions.ts opens that page's screen
+ * on the emulator (copilotqa://page/<id>) and the demo window (actions/android-mirror.ts) shows it.
+ * Prompts, send labels and extra steps come from tools/probe-prompts.json at take time.
  * Not registered (N/A on React Native, no screen): Pausing the Agent for Input, Headless Interrupts, WebMCP.
  */
 import { definePages } from '../core/types';
@@ -13,7 +14,7 @@ export const SKIP_RECORDING: Record<string, string> = {};
 export const PAGES = definePages([
   {
     id: 'quickstart', name: 'Quickstart', videoName: 'Quickstart',
-    docPath: 'quickstart', route: 'quickstart',
+    docPath: 'quickstart', route: '?page=quickstart',
     ideFile: 'MyCopilotApp/package.json', startLine: 1, endLine: 64,
     extraTabs: [
       { filePath: 'MyCopilotApp/index.js', startLine: 1, endLine: 8 },
@@ -25,13 +26,13 @@ export const PAGES = definePages([
   },
   {
     id: 'prebuilt-components', name: 'Prebuilt Components', videoName: 'PrebuiltComponents',
-    docPath: 'prebuilt-components', route: 'prebuilt-components',
+    docPath: 'prebuilt-components', route: '?page=prebuilt-components',
     ideFile: 'MyCopilotApp/pages/prebuilt-components/App.tsx', startLine: 1, endLine: 19,
     prompt: 'What can you do? Answer in one sentence.',
   },
   {
     id: 'markdown', name: 'Markdown Rendering', videoName: 'Markdown',
-    docPath: 'custom-look-and-feel/markdown', route: 'markdown',
+    docPath: 'custom-look-and-feel/markdown', route: '?page=markdown',
     ideFile: 'MyCopilotApp/pages/markdown/src/AssistantBubble.tsx', startLine: 1, endLine: 18,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/markdown/src/ChatScreen.tsx', startLine: 1, endLine: 49 },
@@ -41,7 +42,7 @@ export const PAGES = definePages([
   },
   {
     id: 'headless-ui', name: 'Headless UI', videoName: 'HeadlessUI',
-    docPath: 'custom-look-and-feel/headless-ui', route: 'headless-ui',
+    docPath: 'custom-look-and-feel/headless-ui', route: '?page=headless-ui',
     ideFile: 'MyCopilotApp/pages/headless-ui/src/ChatScreen.tsx', startLine: 1, endLine: 130,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/headless-ui/src/Suggestions.tsx', startLine: 1, endLine: 13 },
@@ -51,7 +52,7 @@ export const PAGES = definePages([
   },
   {
     id: 'multimodal', name: 'Multimodal Attachments', videoName: 'MultimodalAttachments',
-    docPath: 'multimodal-attachments', route: 'multimodal',
+    docPath: 'multimodal-attachments', route: '?page=multimodal',
     ideFile: 'MyCopilotApp/pages/multimodal/src/ChatScreen.tsx', startLine: 1, endLine: 71,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/multimodal/App.tsx', startLine: 1, endLine: 17 },
@@ -60,7 +61,7 @@ export const PAGES = definePages([
   },
   {
     id: 'frontend-tools', name: 'Frontend Tools', videoName: 'FrontendTools',
-    docPath: 'frontend-tools', route: 'frontend-tools',
+    docPath: 'frontend-tools', route: '?page=frontend-tools',
     ideFile: 'MyCopilotApp/pages/frontend-tools/src/TaskScreen.tsx', startLine: 1, endLine: 26,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/frontend-tools/App.tsx', startLine: 1, endLine: 18 },
@@ -70,7 +71,7 @@ export const PAGES = definePages([
   },
   {
     id: 'tool-based', name: 'Components as Tools', videoName: 'ComponentsAsTools',
-    docPath: 'generative-ui/tool-based', route: 'tool-based',
+    docPath: 'generative-ui/tool-based', route: '?page=tool-based',
     ideFile: 'MyCopilotApp/pages/tool-based/src/BarChart.tsx', startLine: 1, endLine: 39,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/tool-based/src/ChatScreen.tsx', startLine: 1, endLine: 14 },
@@ -80,7 +81,7 @@ export const PAGES = definePages([
   },
   {
     id: 'tool-rendering', name: 'Tool Call Rendering', videoName: 'ToolCallRendering',
-    docPath: 'generative-ui/tool-rendering', route: 'tool-rendering',
+    docPath: 'generative-ui/tool-rendering', route: '?page=tool-rendering',
     ideFile: 'MyCopilotApp/pages/tool-rendering/src/WeatherCard.tsx', startLine: 1, endLine: 34,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/tool-rendering/src/ToolCallCard.tsx', startLine: 1, endLine: 20 },
@@ -90,7 +91,7 @@ export const PAGES = definePages([
   },
   {
     id: 'state-rendering', name: 'State Rendering', videoName: 'StateRendering',
-    docPath: 'generative-ui/state-rendering', route: 'state-rendering',
+    docPath: 'generative-ui/state-rendering', route: '?page=state-rendering',
     ideFile: 'MyCopilotApp/pages/state-rendering/src/ResearchProgress.tsx', startLine: 1, endLine: 29,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/state-rendering/App.tsx', startLine: 1, endLine: 17 },
@@ -100,7 +101,7 @@ export const PAGES = definePages([
   },
   {
     id: 'shared-state', name: 'Shared State', videoName: 'SharedState',
-    docPath: 'shared-state', route: 'shared-state',
+    docPath: 'shared-state', route: '?page=shared-state',
     ideFile: 'MyCopilotApp/pages/shared-state/src/NotesCard.tsx', startLine: 1, endLine: 34,
     extraTabs: [
       { filePath: 'backend/c_shared_state.py', startLine: 1, endLine: 60 },
@@ -109,7 +110,7 @@ export const PAGES = definePages([
   },
   {
     id: 'rendering-in-app', name: 'Render agent state in your app', videoName: 'RenderingInApp',
-    docPath: 'shared-state/rendering-in-app', route: 'rendering-in-app',
+    docPath: 'shared-state/rendering-in-app', route: '?page=rendering-in-app',
     ideFile: 'MyCopilotApp/pages/rendering-in-app/src/TaskBoard.tsx', startLine: 1, endLine: 59,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/rendering-in-app/App.tsx', startLine: 1, endLine: 24 },
@@ -118,7 +119,7 @@ export const PAGES = definePages([
   },
   {
     id: 'state-streaming', name: 'State Streaming', videoName: 'StateStreaming',
-    docPath: 'shared-state/streaming', route: 'state-streaming',
+    docPath: 'shared-state/streaming', route: '?page=state-streaming',
     ideFile: 'MyCopilotApp/pages/state-streaming/src/DocumentView.tsx', startLine: 1, endLine: 19,
     extraTabs: [
       { filePath: 'backend/c_shared_state_streaming.py', startLine: 1, endLine: 72 },
@@ -127,7 +128,7 @@ export const PAGES = definePages([
   },
   {
     id: 'agent-readonly', name: 'Agent Read-Only Context', videoName: 'AgentReadonly',
-    docPath: 'shared-state/agent-readonly', route: 'agent-readonly',
+    docPath: 'shared-state/agent-readonly', route: '?page=agent-readonly',
     ideFile: 'MyCopilotApp/pages/agent-readonly/src/ProfileScreen.tsx', startLine: 1, endLine: 28,
     extraTabs: [
       { filePath: 'backend/c_app_context.py', startLine: 1, endLine: 22 },
@@ -136,7 +137,7 @@ export const PAGES = definePages([
   },
   {
     id: 'human-in-the-loop', name: 'HITL Overview', videoName: 'HumanInTheLoop',
-    docPath: 'human-in-the-loop', route: 'human-in-the-loop',
+    docPath: 'human-in-the-loop', route: '?page=human-in-the-loop',
     ideFile: 'MyCopilotApp/pages/human-in-the-loop/src/MeetingApproval.tsx', startLine: 1, endLine: 44,
     extraTabs: [
       { filePath: 'backend/c_hitl.py', startLine: 1, endLine: 19 },
@@ -145,7 +146,7 @@ export const PAGES = definePages([
   },
   {
     id: 'governed-actions', name: 'Governed Action Approval UI', videoName: 'GovernedActions',
-    docPath: 'human-in-the-loop/governed-actions', route: 'governed-actions',
+    docPath: 'human-in-the-loop/governed-actions', route: '?page=governed-actions',
     ideFile: 'MyCopilotApp/pages/governed-actions/src/GovernedActionTool.tsx', startLine: 1, endLine: 37,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/governed-actions/src/GovernedActionCard.tsx', startLine: 1, endLine: 56 },
@@ -154,7 +155,7 @@ export const PAGES = definePages([
   },
   {
     id: 'subagents', name: 'Sub-agents', videoName: 'Subagents',
-    docPath: 'multi-agent/subagents', route: 'subagents',
+    docPath: 'multi-agent/subagents', route: '?page=subagents',
     ideFile: 'backend/c_subagents.py', startLine: 1, endLine: 97,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/subagents/src/DelegationLog.tsx', startLine: 1, endLine: 26 },
@@ -163,7 +164,7 @@ export const PAGES = definePages([
   },
   {
     id: 'programmatic-control', name: 'Programmatic Control', videoName: 'ProgrammaticControl',
-    docPath: 'programmatic-control', route: 'programmatic-control',
+    docPath: 'programmatic-control', route: '?page=programmatic-control',
     ideFile: 'MyCopilotApp/pages/programmatic-control/src/AgentTrigger.tsx', startLine: 1, endLine: 37,
     extraTabs: [
       { filePath: 'backend/a_programmatic_control.py', startLine: 1, endLine: 27 },

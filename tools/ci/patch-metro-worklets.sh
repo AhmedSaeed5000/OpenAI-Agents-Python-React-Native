@@ -1,16 +1,25 @@
 #!/usr/bin/env bash
-# CI, before Metro starts. react-native-streamdown's installation guide (linked from the Prebuilt
-# Components and Markdown pages) sets up react-native-worklets Bundle Mode, which writes worklet modules
-# into node_modules/react-native-worklets/.worklets/ on the fly. Metro indexes files when it starts, so
-# a first bundle fails with "Failed to get the SHA-1 for .../.worklets/<id>.js"; the guide's fix is a
-# Metro patch kept in the worklets repository (not in the npm package), its fallback is to reload.
-# Here: one throwaway bundle generates every worklet module before Metro starts, so the dev server
-# finds them all (checked locally: the first one-shot bundle fails like that, the second succeeds).
-set -u
-cd MyCopilotApp
-mkdir -p node_modules/react-native-worklets/.worklets
-npx react-native bundle --platform android --dev true --entry-file index.js \
-  --bundle-output /tmp/worklets-warm.js --assets-dest /tmp/worklets-warm-assets > /tmp/worklets-warm.log 2>&1 \
-  || echo "first bundle failed as expected ($(grep -m1 -o 'Failed to get the SHA-1' /tmp/worklets-warm.log || echo 'other error, see below'))"
-echo "worklet modules: $(ls node_modules/react-native-worklets/.worklets | wc -l)"
-exit 0
+# CI only, before Metro starts. react-native-streamdown's installation guide (linked from the Prebuilt
+# Components and Markdown pages), Bundle Mode step 3 "Patch Metro for synchronous worklet indexing
+# (recommended)": Bundle Mode writes .worklets/<id>.js on the fly, Metro's file map hasn't indexed them
+# yet, so getOrComputeSha1 throws "Failed to get the SHA-1" and the bundle is HTTP 500. This makes Metro
+# hash such a file from disk instead of throwing. CI checkout's node_modules only; app source untouched.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+F=MyCopilotApp/node_modules/metro/src/node-haste/DependencyGraph.js
+mkdir -p MyCopilotApp/node_modules/react-native-worklets/.worklets
+node - "$F" <<'JS'
+const fs = require("fs"); const f = process.argv[2];
+let s = fs.readFileSync(f, "utf8");
+if (s.includes("worklets sha1 from disk")) { console.log("metro patch: already applied"); process.exit(0); }
+const a = "const result = await this._fileSystem.getOrComputeSha1(mixedPath);\n    if (!result || !result.sha1) {";
+if (!s.includes(a)) { console.log("::warning::metro patch: pattern not found (Metro changed); not patched"); process.exit(0); }
+s = s.replace(a, `const result = await this._fileSystem.getOrComputeSha1(mixedPath);
+    // worklets sha1 from disk: a Bundle Mode .worklets/ file Metro has not indexed yet.
+    if ((!result || !result.sha1) && require("fs").existsSync(mixedPath)) {
+      const content = require("fs").readFileSync(mixedPath);
+      return { sha1: require("crypto").createHash("sha1").update(content).digest("hex"), content };
+    }
+    if (!result || !result.sha1) {`);
+fs.writeFileSync(f, s); console.log("metro patch: applied to " + f);
+JS

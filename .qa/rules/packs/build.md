@@ -12,7 +12,7 @@ Never use a full humanized take to find out what a page does.
 
 - Probe runs the page's own checks through the recorder's fast mode (same checkpoints as a take, no tour, no humanizing); `--repeat N` runs each page N times; `--retry-fail 1` gives a failing page one more run.
 - A CI run with `mode=probe` (`--health --warm --repeat 1 --retry-fail 1`, `probe-summary.md` in the run) counts as probe evidence, same as a local probe.
-- **React Native:** the probe drives the Android emulator, and one emulator runs one page at a time: probe locally with `--parallel 1`. The full probe of a React Native harness is the CI run `gh workflow run daily.yml -f mode=probe` (every page, sharded across emulator jobs, `probe-summary.md` in the `probe-<date>` artifact); locally, probe only what you need to check the wiring.
+- **React Native:** the browser probe does not apply: the harness has its own Android probe (`cd autorecorder && npm run probe -- <ids>`, `tools/probe-android.mts`), which runs the same steps as a take on the emulator, one page at a time, and writes the same `videos/probe/<page>/result.json` and `summary.json`. The full probe of a React Native harness is the CI run `gh workflow run daily.yml -f mode=probe` (every page, sharded across emulator jobs, `probe-summary.md` in the `probe-<date>` artifact); locally, probe only what you need to check the wiring.
 
 ## QA-RULES §2. HARNESS changes (the only allowed edits)
 - Allowed only when needed to reach a page at all: ports, agent registration, missing helper files the doc never shows.

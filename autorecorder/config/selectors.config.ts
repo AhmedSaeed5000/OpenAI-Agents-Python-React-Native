@@ -56,19 +56,12 @@ export interface SelectorContract {
 }
 
 export const SELECTORS: SelectorContract = {
-  // React Native: the demo window is tools/device-mirror.mjs, an <img> of the emulator screen. The chat
-  // itself is driven over adb (actions/android.actions.ts); these selectors only find the window.
-  chatInput: '#device',
-
-  chatSubmit: '#device',
-
-  // The last reply the action read off the device (uiautomator), kept hidden in the window for probe's
-  // result.json. Never visible on the clip.
-  assistantMessage: '#reply',
-
-  chatReady: '#device',
-
+  // React Native: the demo window is the device mirror (actions/android-mirror.ts), an <img id="screen">
+  // of the emulator. The chat itself is driven over adb (actions/android.actions.ts).
+  chatInput: '#screen',
+  chatSubmit: '#screen',
+  assistantMessage: '#screen',
+  chatReady: '#screen[data-live="1"]',
   docContentReady: 'h1, article, main, [class*="content"], pre',
-
   docCodeBlock: 'pre, div[class*="code"], code',
 };
