@@ -1,0 +1,35 @@
+# OpenAI Agents (Python) + react-native harness
+
+<!-- GENERATED from registry.json by 2-shared/qa-kit/registry.py. Do not edit: change the registry entry. -->
+
+Docs QA harness for CopilotKit + OpenAI Agents (Python) (react-native): https://docs.copilotkit.ai/react-native/openai-agents-python. One route per doc page, doc code verbatim, one clip per working page. The goal is to find doc defects; fixes that hide one are banned.
+
+## Rules
+
+`.qa/` is the vendored copy of the shared tooling and rules (written by the sync script; never edit it here). Only the core is always loaded; open the pack for the job at hand.
+
+@.qa/rules/CORE.md
+
+- Building or changing a page, probing, findings: [.qa/rules/packs/build.md](.qa/rules/packs/build.md)
+- Recorder actions and clips: [.qa/rules/packs/clip.md](.qa/rules/packs/clip.md)
+- Doc drift and versions: [.qa/rules/packs/drift.md](.qa/rules/packs/drift.md)
+
+Every clip is watched by a person before it is uploaded. Never review, score or summarise a recorded clip, and never build anything that does.
+
+## This harness
+
+- Ports (never 3000 / 8000):
+  - **8300**: Metro (React Native dev server; the device reaches it with adb reverse tcp:8081 tcp:8300)
+  - **8301**: quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent)
+  - **8302**: page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent
+  - **8303**: Python agent server (backend/agent_server.py)
+  - **8309**: device mirror (tools/device-mirror.mjs): the emulator screen as the recorder's demo window
+- Keys: `OPENAI_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
+- The app is `MyCopilotApp/` (React Native CLI, Android). Each doc page is a screen in `MyCopilotApp/pages/<id>/`, opened with the deep link `copilotqa://page/<id>` (harness router `MyCopilotApp/App.tsx`).
+- The recorder films the doc and the code in Chromium and the demo on the Android emulator: `tools/device-mirror.mjs` streams the screen into the demo window and `autorecorder/actions/android.actions.ts` drives the app over adb.
+- One emulator per machine or CI job: probe with `--parallel 1`.
+- Build the debug APK with `bash tools/build-apk.sh` (on Windows it builds from a mirror in a short folder, `QA_BUILD_DIR`: the native build hits the 260-character path limit, and a `subst` drive breaks codegen).
+- Env files: `backend/.env` and `MyCopilotApp/.env` (`OPENAI_API_KEY`).
+- The doc's runtime port 8200 is overridden with its own `PORT`; guide pages' `localhost:8200` runtime URLs are `CHANGED:` to `10.0.2.2:<harness port>`.
+- Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.
+- `assignment.json` is the single record per page: status, findings, and for a working page its clip.

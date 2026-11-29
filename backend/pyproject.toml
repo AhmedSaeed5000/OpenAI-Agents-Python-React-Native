@@ -1,0 +1,12 @@
+[project]
+name = "agent"
+version = "0.1.0"
+requires-python = ">=3.10"
+# Doc: pip install ag-ui-openai-agents openai-agents (HITL, Sub-agents, Programmatic Control pages)
+# ADDED: fastapi + uvicorn serve the agents (agent_server.py); no React Native page shows a server
+dependencies = [
+    "openai-agents",
+    "ag-ui-openai-agents",
+    "fastapi",
+    "uvicorn",
+]
