@@ -7,6 +7,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 F=MyCopilotApp/node_modules/metro/src/node-haste/DependencyGraph.js
+# Worklet modules from an earlier run (the node_modules cache) may come from another Babel config: start clean.
+rm -rf MyCopilotApp/node_modules/react-native-worklets/.worklets
 mkdir -p MyCopilotApp/node_modules/react-native-worklets/.worklets
 node - "$F" <<'JS'
 const fs = require("fs"); const f = process.argv[2];
