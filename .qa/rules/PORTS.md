@@ -91,3 +91,30 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8222 | page agents group A: chat, look and feel, threads, frontend tools |
 |  | 8223 | page agents group B: generative UI |
 |  | 8224 | page agents group C: shared state, HITL, WebMCP, sub-agents |
+| copilotkit-antigravity-react (`antigravity/react`) | 3230 | frontend (Next.js; Copilot Runtime at /api/copilotkit*) |
+|  | 8231 | quickstart agent (backend/main.py) |
+|  | 8232 | Shared State agent (backend/shared_state_main.py; also Render agent state) |
+|  | 8233 | Sub-agents supervisor (backend/subagents_main.py) |
+|  | 8234 | Tool Call Rendering agent (backend/tool_rendering_main.py) |
+|  | 8235 | A2UI / JSON Render / Hashbrown / Open Generative UI agents (backend/r5_main.py) |
+|  | 8236 | Components as Tools, Agent Read-Only Context, Reasoning agents (backend/r6_main.py) |
+| copilotkit-antigravity-vue (`antigravity/vue`) | 5170 | frontend (Vite) |
+|  | 8530 | runtime my-copilot-app/server.antigravity.ts (quickstart, frontend tools, governed actions, webmcp) |
+|  | 8531 | quickstart Antigravity agent (backend/main.py), also the chat pages |
+|  | 8532 | genui pages agent (backend/genui_main.py: /tool-rendering, /default) |
+|  | 8533 | shared-state pages agent (backend/shared_state_main.py) |
+|  | 8534 | interact pages agent (backend/interact_main.py: /hitl, /interrupt, /subagents) |
+|  | 8535 | chat runtime (my-copilot-app/server.chat.ts) |
+|  | 8536 | genui runtime (my-copilot-app/server.genui.ts: /api, /tools, /mcp) |
+|  | 8537 | shared-state runtime (my-copilot-app/server.state.ts) |
+|  | 8538 | interact runtime (my-copilot-app/server.interact.ts, /<page>/api/copilotkit) |
+|  | 8539 | threads runtime with CopilotKit Intelligence (my-copilot-app/server.threads.ts) |
+| copilotkit-antigravity-angular (`antigravity/angular`) | 4330 | frontend (ng serve) |
+|  | 4331 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8430 | Copilot Runtime (frontend/server.ts): /api/copilotkit plus /threads, /mcp, /voice, /auth mounts |
+|  | 8431 | agent server (backend/agent_server.py, create_antigravity_app): /default, /interrupt, /subagents, /health |
+| copilotkit-antigravity-react-native (`antigravity/react-native`) | 8330 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8300 |
+|  | 8331 | quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent) |
+|  | 8332 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
+|  | 8333 | Python agent server (backend/agent_server.py) |
+|  | 8339 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
