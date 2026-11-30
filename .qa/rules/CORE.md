@@ -38,21 +38,20 @@ Missing steps, undefined identifiers, unstated prerequisites, wrong-framework co
 
 Lesson learned: many rows were marked ⚠️ when the feature didn't work (e.g. the agent says it rendered a card and no card appears). That is ❌. If in doubt whether the main feature works, it is ❌.
 
-## QA-RULES §8a. Log as little as possible: 4 levels
-Every explained error costs the owner work (explaining it, keeping it known every day). Report only what a reader of the page would really be stopped by, stay consistent with the previous tester (the QA team's testing doc), and never miss a big bug.
+## QA-RULES §8a. Log as little as possible: 3 levels
+Every explained error costs the owner work (explaining it, keeping it known every day). Report only what a reader of the page would really be stopped by, and never miss a real blocker.
 
 | Level | When | Status | Clip | FINDINGS.md |
 |---|---|---|---|---|
 | **1. Blocker** ❌ | The page's main feature does not work when you follow the page: crash / won't compile or start with no obvious fix, nothing renders, the agent never replies, an error on every run, wrong-framework code, a missing piece that needs guesswork (frontend, backend, graph) | ❌ + one short `Issue:` note | None | Dev blockers entry |
-| **2. Already reported** ⚠️/❌ | The team doc already flags the page and ours fails the same way | The team's emoji; the same problem in our own short wording | None | Dev blockers entry |
-| **3. Minor** ✅ | A developer fixes it in seconds: missing import / `"use client"` / obvious helper, wrong `runtime-url`, `.env` not loaded, `temperature`, a missing install step | ✅ | Working clip (the obvious fix as a `CHANGED:` / `ADDED:` line) | One line under *Minor notes* |
-| **4. Ignore** | Type or build-only errors, the Next.js "N Issues" badge, cosmetic gaps, wrong comments, harness-only trouble | Unchanged | Unchanged | One line at most |
+| **2. Minor** ✅ | A developer fixes it in seconds: missing import / `"use client"` / obvious helper, wrong `runtime-url`, `.env` not loaded, `temperature`, a missing install step | ✅ | Working clip (the obvious fix as a `CHANGED:` / `ADDED:` line) | One line under *Minor notes* |
+| **3. Ignore** | Type or build-only errors, the Next.js "N Issues" badge, cosmetic gaps, wrong comments, harness-only trouble | Unchanged | Unchanged | One line at most |
 
-- **Team ✅ but ours is a level-1 blocker** → a *new big bug*: confirm it with the probe (several runs) and call it out in the summary to the owner.
-- **Team ⚠️/❌ but ours works** → ✅ ("now working").
-- `⚠️` only where the team used ⚠️ for the same problem.
+- **A page that was ✅ and is now a level-1 blocker** → a *new break*: confirm it with the probe (two runs) and call it out in the summary to the owner.
+- **A ❌ page that now works** (two passing probes) → ✅ ("now working").
+- `⚠️` only when the main feature works and the defect is minor (§8).
 - Anything that needs guesswork to fix stays level 1, even if a harness workaround exists.
-- When unsure between levels 1 and 3, ask: would a reader following the page get stuck? Yes → 1. A minute of fixing → 3.
+- When unsure between levels 1 and 2, ask: would a reader following the page get stuck? Yes → 1. A minute of fixing → 2.
 
 ## QA-RULES §9. Scope: reachable pages only
 We test as the human reviewer the company asked for: we were given the docs link for a framework and told to test it the way a reader uses it. Scope is what a person can reach by clicking through the docs, not every URL that exists.

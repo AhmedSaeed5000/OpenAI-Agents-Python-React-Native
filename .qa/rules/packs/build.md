@@ -46,7 +46,7 @@ When a framework's quickstart is a **complete block** (level 1: no usable setup 
 - Set `"quickstartBlocked": "<one line: why the quickstart gives no working setup>"` at the top level of the repo's `assignment.json`.
 - **The block is recorded once, on the quickstart page only.** Guide pages are not marked ❌ because of it: each page keeps its own status and findings, since a reader with an existing setup (or QA with a hand-built one) can still use it.
 - Keep testing each page (and filming the working ones) on the harness-built setup (marked HARNESS): its own result stays in `status`, and its own findings stay in `FINDINGS.md`, so nothing is lost once the quickstart is fixed.
-- Not for minor quickstart issues (level 3, e.g. a missing `.env` load): those leave the other pages alone.
+- Not for minor quickstart issues (level 2, e.g. a missing `.env` load): those leave the other pages alone.
 - Which repos are blocked today: the `Blocked` column of the generated `REPOS.md` (read from each `assignment.json`).
 
 ## QA-RULES §9a. Threads pages need a valid Intelligence key

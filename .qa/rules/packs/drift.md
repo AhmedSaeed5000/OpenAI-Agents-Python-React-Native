@@ -44,10 +44,10 @@ Manual dispatch inputs: `ignore_drift` (record held pages anyway: only to reprod
 | Page gone, "probably renamed to X" / redirects to X | Yes | Same content at a new URL: update `docPath` in `pages.config.ts` and `assignment.json`, and the snapshot file name, then record. Content split or merged → treat as removed + new pages, move each finding to the page that now has that code. |
 | Tracked page: sidebar → in-content | Yes | Set `reachable: in-content`, note which page links to it, keep testing it. |
 | Tracked page: → none (no longer linked anywhere) | Yes | `reachable: none`: drop it from recording; findings close. Keep the harness code. |
-| Untracked page (`reachable: none` in assignment.json) is now linked or in the sidebar | Not recorded yet | It is in scope now (unless intelligence / backend / deploy): add route, recorder entry and `assignment.json` row; check the team doc for its status; probe; propose. |
+| Untracked page (`reachable: none` in assignment.json) is now linked or in the sidebar | Not recorded yet | It is in scope now (unless intelligence / backend / deploy): add route, recorder entry and `assignment.json` row; probe; set its status. |
 | New page in the sidebar or newly linked ("New pages to decide") | Not recorded yet | Same as above. If the owner decides to skip it, `--sync-nav` so it stops showing. |
 | Sidebar page renamed or moved to another group | No | Update the page's `label` / `group` in `assignment.json`. |
-| Dead link (in-section link → 404) | No | Minor note in FINDINGS.md (level 3/4); not a blocker unless the reader needs that page to finish the steps. |
+| Dead link (in-section link → 404) | No | Minor note in FINDINGS.md (level 2/3); not a blocker unless the reader needs that page to finish the steps. |
 | Quickstart changed in a repo with `quickstartBlocked` (QA-RULES 8b) | Yes (it's the only page CI records and drift-checks there) | Probe the new quickstart. Still no usable setup → keep the flag, update its clip. Usable now → remove `quickstartBlocked`, then run the whole framework again: `drift.mjs --out=drift` on every page (snapshots may be stale), update the harness for each drifted page, probe, record `scope=all`. |
 | Docs site unreachable / page fetch error | No | Recorded on the old snapshot; summary says "drift unknown". Check it by hand next day if it repeats. |
 | Sidebar baseline missing | No | Run `drift.mjs --sync-nav` locally and commit. |

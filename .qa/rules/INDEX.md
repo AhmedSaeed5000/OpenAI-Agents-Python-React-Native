@@ -12,7 +12,7 @@ Section IDs (`QA-RULES §8a`, `DRIFT §3`, `Flow A`) are stable names used in ru
 | QA-RULES | QA-RULES §6. Approval | [packs/build.md](packs/build.md) |
 | QA-RULES | QA-RULES §7. Temperature-only failures | [packs/build.md](packs/build.md) |
 | QA-RULES | QA-RULES §8. Status criteria (be strict) | [CORE.md](CORE.md) |
-| QA-RULES | QA-RULES §8a. Log as little as possible: 4 levels | [CORE.md](CORE.md) |
+| QA-RULES | QA-RULES §8a. Log as little as possible: 3 levels | [CORE.md](CORE.md) |
 | QA-RULES | QA-RULES §8b. Quickstart blocks the whole framework | [packs/build.md](packs/build.md) |
 | QA-RULES | QA-RULES §9. Scope: reachable pages only | [CORE.md](CORE.md) |
 | QA-RULES | QA-RULES §9a. Threads pages need a valid Intelligence key | [packs/build.md](packs/build.md) |

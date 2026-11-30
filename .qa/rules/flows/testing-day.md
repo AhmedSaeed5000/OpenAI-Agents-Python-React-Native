@@ -6,4 +6,4 @@
 4. **A person watches every clip filmed today.** Clip review is never automated (CORE). For each clip the reviewer says: good, refilm (a glitch), or the page fails.
 5. **Act on what the reviewer said.** Refilm glitches (`-f pages=<ids>`, at most 3 rounds); each refilmed clip is watched again. A working page that now fails: probe twice, then status ❌, a finding, clip removed. A failing page whose probe now passes twice (step 3): status ✅, finding closed, film it.
 6. **Deliver:** `python 2-shared/qa-kit/pages/deliver.py --date <date> --from <run videos dir> --approved <clip ids the reviewer approved> --apply` copies those clips to `3-output/<date>/deliver/`. Uploading is done by hand by the owner; when a link is pasted back, it goes in the page's `links[].loom` with `links[].filmed`.
-7. **Tell the owner:** version change yes/no, drift pages and what was applied, status changes, new big bugs, how many clips are in `deliver/`.
+7. **Tell the owner:** version change yes/no, drift pages and what was applied, status changes, new breaks (✅ pages now ❌), how many clips are in `deliver/`.
