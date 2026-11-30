@@ -236,10 +236,10 @@
    "reachable": "sidebar",
    "status": "❌",
    "findings": [
-    15
+    14
    ],
    "notes": [
-    "Issue: tapping a slot does nothing, no confirmation and no request back to the agent."
+    "Issue: card shows, but the reply after tapping a slot crashes, [Worklets] remote function error (Babel 7.29.16)."
    ],
    "links": []
   },

@@ -12,13 +12,7 @@ Stack: `@copilotkit/react-native` 1.90.2, `@copilotkit/runtime` 1.90.2, `@ag-ui/
 - **Doc:** "Follow each library's own setup guide. For example, `react-native-streamdown` has peers of its own and a required `react-native-worklets` setup, described in its [installation guide](https://github.com/software-mansion-labs/react-native-streamdown#installation)." (the Markdown Rendering page says the same for `CopilotMarkdown`).
 - **Error:** red box `Uncaught Error: [Worklets] Tried to synchronously call a Remote Function. Called "vn" on the remend-processor Runtime.` (`runtimes.native.ts` 205:46, `remoteFunctionGuard`). `vn` is `remend`'s default export.
 - **Cause:** a fresh install resolves `@babel/core` / `@babel/traverse` 7.29.16 (released 2026-11-27). With it the worklets Babel plugin no longer forwards the `remend` import into the worklet, so `remend` is captured from the JS thread and the worklet runtime refuses to call it. The same app with only `@babel/core` 7.29.13 / `@babel/traverse` 7.29.14 pinned has no crash on any page below (CI runs 46387813737, 46390587713); `react-native-worklets` 0.13.1 + `react-native-reanimated` 4.7.2 with Babel 7.29.16 still crashes (run 46384936609). Nothing on the page or in the linked guide pins Babel, so a reader following the docs today cannot avoid it.
-- **Pages hit (0/2 each in run 46390580841):** Prebuilt Components, Markdown Rendering, Frontend Tools, Components as Tools, Tool Call Rendering, State Rendering, Shared State, State Streaming, Agent Read-Only Context, Governed Action Approval UI, Sub-agents.
-
-### [HITL Overview](https://docs.copilotkit.ai/react-native/openai-agents-python/human-in-the-loop)
-
-**#15** The meeting card shows up, but tapping a slot does nothing: no "Done:" line, no reply, the card keeps its buttons, and no follow-up request reaches the agent (one POST per run in the agent log).
-- **Doc:** "Ask the agent to book a meeting with Alex about the launch. The card appears in the chat. Tap a slot, and the agent confirms the time you picked."
-- **Result:** after tapping "Tue 9 AM" (an enabled button) the card stays on "Pick a time for launch / Tue 9 AM / Wed 2 PM / None of these work" for 30 s; 0/2 in run 46390580841, and 0/2 with the #14 crash out of the way (run 46390587713).
+- **Pages hit (0/2 each in runs 46390580841 / 46393679852):** Prebuilt Components, Markdown Rendering, Frontend Tools, Components as Tools, Tool Call Rendering, State Rendering, Shared State, State Streaming, Agent Read-Only Context, Governed Action Approval UI, Sub-agents, and HITL Overview (the card shows up; the agent's reply after a slot is tapped crashes, run 46393679852).
 
 ### [State Rendering](https://docs.copilotkit.ai/react-native/openai-agents-python/generative-ui/state-rendering)
 
