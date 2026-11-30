@@ -28,9 +28,13 @@
    "child": false,
    "docPath": "quickstart",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    4
+   ],
+   "notes": [
+    "Issue: only sets up CopilotKit's built-in agent, never connects an OpenAI Agents agent; no page shows how to serve one."
+   ],
    "links": []
   },
   {
@@ -41,12 +45,10 @@
    "child": false,
    "docPath": "prebuilt-components",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    14
-   ],
+   "status": "✅",
+   "findings": [],
    "notes": [
-    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13."
    ],
    "links": []
   },
@@ -58,12 +60,10 @@
    "child": false,
    "docPath": "custom-look-and-feel/markdown",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    14
-   ],
+   "status": "✅",
+   "findings": [],
    "notes": [
-    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13."
    ],
    "links": []
   },
@@ -101,12 +101,10 @@
    "child": false,
    "docPath": "frontend-tools",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    14
-   ],
+   "status": "✅",
+   "findings": [],
    "notes": [
-    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13."
    ],
    "links": []
   },
@@ -118,12 +116,10 @@
    "child": false,
    "docPath": "generative-ui/tool-based",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    14
-   ],
+   "status": "✅",
+   "findings": [],
    "notes": [
-    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13."
    ],
    "links": []
   },
@@ -135,12 +131,10 @@
    "child": false,
    "docPath": "generative-ui/tool-rendering",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    14
-   ],
+   "status": "✅",
+   "findings": [],
    "notes": [
-    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13."
    ],
    "links": []
   },
@@ -154,11 +148,10 @@
    "reachable": "sidebar",
    "status": "❌",
    "findings": [
-    1,
-    14
+    1
    ],
    "notes": [
-    "Issue: no researcher agent given, progress stays Idle; replies also crash (worklets, Babel 7.29.16)."
+    "Issue: no researcher agent given, progress stays Idle."
    ],
    "links": []
   },
@@ -170,12 +163,10 @@
    "child": false,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    14
-   ],
+   "status": "✅",
+   "findings": [],
    "notes": [
-    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13."
    ],
    "links": []
   },
@@ -200,12 +191,10 @@
    "child": false,
    "docPath": "shared-state/streaming",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    14
-   ],
+   "status": "✅",
+   "findings": [],
    "notes": [
-    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13."
    ],
    "links": []
   },
@@ -217,12 +206,10 @@
    "child": false,
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    14
-   ],
+   "status": "✅",
+   "findings": [],
    "notes": [
-    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13."
    ],
    "links": []
   },
@@ -236,10 +223,10 @@
    "reachable": "sidebar",
    "status": "❌",
    "findings": [
-    14
+    10
    ],
    "notes": [
-    "Issue: card shows, but the reply after tapping a slot crashes, [Worklets] remote function error (Babel 7.29.16)."
+    "Issue: the meeting card shows, but tapping a slot never completes (no confirmation); the agent names book_call, the frontend registers schedule_meeting."
    ],
    "links": []
   },
@@ -281,12 +268,10 @@
    "child": false,
    "docPath": "human-in-the-loop/governed-actions",
    "reachable": "sidebar",
-   "status": "❌",
-   "findings": [
-    14
-   ],
+   "status": "✅",
+   "findings": [],
    "notes": [
-    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13."
    ],
    "links": []
   },
@@ -315,11 +300,10 @@
    "reachable": "sidebar",
    "status": "❌",
    "findings": [
-    2,
-    14
+    2
    ],
    "notes": [
-    "Issue: no React Native frontend for the delegation log (web code only); replies crash too."
+    "Issue: no React Native frontend for the delegation log (web code only)."
    ],
    "links": []
   },

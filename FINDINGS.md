@@ -6,13 +6,14 @@ Stack: `@copilotkit/react-native` 1.90.2, `@copilotkit/runtime` 1.90.2, `@ag-ui/
 
 ## Dev blockers
 
-### [Prebuilt Components](https://docs.copilotkit.ai/react-native/openai-agents-python/prebuilt-components)
+### [Quickstart](https://docs.copilotkit.ai/react-native/openai-agents-python/quickstart)
 
-**#14** Every screen rendered with `@copilotkit/react-native/components` (`CopilotChat`, `CopilotMarkdown`) crashes on the first assistant reply. The page sends the reader to `react-native-streamdown`'s guide for its worklets setup; done exactly as that guide says (Babel plugin with `bundleMode` and `importForwarding: { moduleNames: ['remend'] }`, its Metro config, its Metro patch), the app still crashes with today's install.
-- **Doc:** "Follow each library's own setup guide. For example, `react-native-streamdown` has peers of its own and a required `react-native-worklets` setup, described in its [installation guide](https://github.com/software-mansion-labs/react-native-streamdown#installation)." (the Markdown Rendering page says the same for `CopilotMarkdown`).
-- **Error:** red box `Uncaught Error: [Worklets] Tried to synchronously call a Remote Function. Called "vn" on the remend-processor Runtime.` (`runtimes.native.ts` 205:46, `remoteFunctionGuard`). `vn` is `remend`'s default export.
-- **Cause:** a fresh install resolves `@babel/core` / `@babel/traverse` 7.29.16 (released 2026-11-27). With it the worklets Babel plugin no longer forwards the `remend` import into the worklet, so `remend` is captured from the JS thread and the worklet runtime refuses to call it. The same app with only `@babel/core` 7.29.13 / `@babel/traverse` 7.29.14 pinned has no crash on any page below (CI runs 46387813737, 46390587713); `react-native-worklets` 0.13.1 + `react-native-reanimated` 4.7.2 with Babel 7.29.16 still crashes (run 46384936609). Nothing on the page or in the linked guide pins Babel, so a reader following the docs today cannot avoid it.
-- **Pages hit (0/2 each in runs 46390580841 / 46393679852):** Prebuilt Components, Markdown Rendering, Frontend Tools, Components as Tools, Tool Call Rendering, State Rendering, Shared State, State Streaming, Agent Read-Only Context, Governed Action Approval UI, Sub-agents, and HITL Overview (the card shows up; the agent's reply after a slot is tapped crashes, run 46393679852).
+**#4** The quickstart never connects an OpenAI Agents agent: `server.ts` registers CopilotKit's built-in agent, and no React Native page shows how to serve an OpenAI Agents agent (FastAPI endpoint) or register it in the runtime.
+- **Result:** following the page gives a chat that talks to the built-in agent, never to an OpenAI Agents agent; every guide page needs that wiring, which the reader has to work out alone.
+
+### [HITL Overview](https://docs.copilotkit.ai/react-native/openai-agents-python/human-in-the-loop)
+
+**#10** The meeting card shows, but tapping a time slot never completes: no confirmation appears (0/2 CI probe runs with Babel pinned). The agent's instructions name the frontend tool `book_call`; the page's frontend registers `schedule_meeting`, the likely cause.
 
 ### [State Rendering](https://docs.copilotkit.ai/react-native/openai-agents-python/generative-ui/state-rendering)
 
@@ -27,14 +28,13 @@ Stack: `@copilotkit/react-native` 1.90.2, `@copilotkit/runtime` 1.90.2, `@ag-ui/
 
 ## Minor notes
 
+- **#14** A fresh install today resolves `@babel/core` / `@babel/traverse` 7.29.16, which makes every reply rendered with `@copilotkit/react-native/components` crash (`[Worklets] Tried to synchronously call a Remote Function`, from `remend`). Pinned in the harness to 7.29.13 / 7.29.14, with which every affected page works.
 - **#3** Guide pages set `runtimeUrl = "http://localhost:8200/api/copilotkit"`; on the Android emulator `localhost` is the device (the comment points to the quickstart's `10.0.2.2`).
-- **#4** No React Native page shows how to serve an OpenAI Agents agent (FastAPI endpoint) or register it in the runtime; the quickstart uses a built-in agent, the `HttpAgent` wiring is only in the Backend section.
 - **#5** `demo_agents._common` (`MODEL`, `chat_settings`) is imported by every agent snippet and never shown.
 - **#6** Frontend Tools: the agent shown is the Components as Tools chart assistant (`gen_ui_tool_based.py`); `filter_tasks` is never named in its instructions, though the page says an unnamed tool is never called.
 - **#7** Tool Call Rendering: `SYSTEM_PROMPT`, `search_flights`, `get_stock_price` and `roll_d20` are used but never defined (NameError as published).
 - **#8** Shared State: step 1's agent lists `tools=[set_notes]`, defined only in step 2.
 - **#9** State Streaming: `shared_state_streaming_agent` is wrapped and mounted but never defined.
-- **#10** HITL Overview: the agent's instructions name the frontend tool `book_call`; the page's frontend registers `schedule_meeting`.
 - **#11** Markdown Rendering and Multimodal Attachments: the message list the snippets plug into is left to the reader (harness list added).
 - **#12** Governed Action Approval UI: the interrupt path's only agent is LangGraph Python; the page is run with its `useHumanInTheLoop` path on the quickstart agent.
 - **#13** Prebuilt Components / Markdown: `react-native-streamdown` needs `react-native-worklets` Bundle Mode (Babel plugin, Metro config, a Metro patch), only described in that library's own guide.
