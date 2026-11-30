@@ -9,14 +9,14 @@
  * Verdicts: red box, app died, no new text after the prompt -> ctx.fail.
  * Per-page prompt, send label and extra steps: tools/probe-prompts.json (read per take).
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { type Page } from 'playwright';
 import { type ActionContext, type PageActionHandler, type PageRecordConfig } from '../core/types';
 import { humanClick, humanGlide, sleep } from '../core/overlays/cursor';
 import { checkpoint, mark } from '../core/timeline';
 import {
-  appAlive, byLabel, center, dump, inputText, isRedbox, openDeepLink, sh, tapXY, texts, withDeviceLock,
+  appAlive, byLabel, center, dump, inputText, isRedbox, openDeepLink, screencap, sh, tapXY, texts, withDeviceLock,
   type UiNode,
 } from './adb';
 
@@ -36,6 +36,14 @@ export type PromptCfg = {
   /** hide the soft keyboard before tapping Send (a composer under the keyboard) */ hideKeyboardBeforeSend?: boolean;
   /** a text that must be on screen at the end (the page's visible result) */ expect?: string;
 };
+
+/** Probe only (PROBE_SHOT_DIR set by tools/probe-android.mts): a device screenshot and the node list at a step. */
+function shot(name: string, nodes?: UiNode[]): void {
+  const dir = process.env.PROBE_SHOT_DIR;
+  if (!dir) return;
+  try { writeFileSync(join(dir, `${name}.png`), screencap()); } catch {}
+  if (nodes) try { writeFileSync(join(dir, `${name}.nodes.json`), JSON.stringify(nodes.filter((n) => n.text || n.desc || n.cls.endsWith('EditText')), null, 1)); } catch {}
+}
 
 const METRO_DOWN = /cannot connect to metro|disconnected from metro|fast refresh disconnected|unable to load script|development server returned response error/i;
 
@@ -202,10 +210,12 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
         const label = cfg.tap!;
         const btn = byLabel(screen.nodes, label) ?? byLabel(screen.nodes, label === 'Send' ? '↑' : 'Send');
         baseline = texts(screen.nodes); // a fast reply can land within the wait below
+        shot('pre-send', screen.nodes);
         if (btn) await tapNode(page, btn, `send (${label})`, w, h);
         else { sh('input keyevent 66'); log('key', 'enter (no send button)'); }
         sent = true;
         await sleep(2000);
+        shot('post-send', dump().nodes);
         // The prompt still in the composer: the tap missed (a composer at the bottom edge): tap its upper part.
         for (let k = 0; k < 3; k++) {
           const now = dump().nodes;

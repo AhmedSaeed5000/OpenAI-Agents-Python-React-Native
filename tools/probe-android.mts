@@ -6,7 +6,7 @@
 //   npx tsx ../tools/probe-android.mts <page-id>... [--all] [--repeat N] [--retry-fail N]
 // Output, in the same shape as probe.mts (so .qa/tools/probe_summary.py reads it):
 //   autorecorder/videos/probe/<page>/result.json {id, ok, secs, checks, reply, errorsOnScreen, error, ...},
-//   final.png (device screenshot), logcat.txt; autorecorder/videos/probe/summary.json + summary.md.
+//   final.png (device screenshot), pre-send.png / post-send.png (+ .nodes.json), logcat.txt; autorecorder/videos/probe/summary.json + summary.md.
 // One emulator runs one page at a time (a device lock, shared with the recorder).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,6 +32,7 @@ async function probeOnce(p: (typeof PAGES)[number]): Promise<Run> {
   const dir = path.join(OUT, p.id);
   fs.mkdirSync(dir, { recursive: true });
   const t0 = Date.now();
+  process.env.PROBE_SHOT_DIR = dir; // pre-send / post-send screenshots (android.actions.ts)
   const warnings: string[] = [];
   const failures: string[] = [];
   const ctx = { warn: (m: string) => warnings.push(m), fail: (m: string) => failures.push(m), timeouts: {} as any };
