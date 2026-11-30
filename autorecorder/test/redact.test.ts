@@ -44,11 +44,11 @@ test('keeps the parts that make the cast readable', () => {
 });
 
 test('masks the operator email printed on a successful login', () => {
-  const out = redactText('Email: mustaf.kamran@fiqros.org');
+  const out = redactText('Email: jane.doe@example.org');
 
-  assert.ok(!out.includes('mustaf.kamran@fiqros.org'));
+  assert.ok(!out.includes('jane.doe@example.org'));
   assert.ok(out.startsWith('Email: '), 'the label should survive');
-  assert.equal(out.length, 'Email: mustaf.kamran@fiqros.org'.length);
+  assert.equal(out.length, 'Email: jane.doe@example.org'.length);
 });
 
 test('masks credential shapes that carry no label', () => {
