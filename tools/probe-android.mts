@@ -6,14 +6,14 @@
 //   npx tsx ../tools/probe-android.mts <page-id>... [--all] [--repeat N] [--retry-fail N]
 // Output, in the same shape as probe.mts (so .qa/tools/probe_summary.py reads it):
 //   autorecorder/videos/probe/<page>/result.json {id, ok, secs, checks, reply, errorsOnScreen, error, ...},
-//   final.png (device screenshot), pre-send.png / post-send.png (+ .nodes.json), logcat.txt; autorecorder/videos/probe/summary.json + summary.md.
+//   final.png (device screenshot), ui.xml (final view tree), pre-send.png / post-send.png (+ .nodes.json), logcat.txt; autorecorder/videos/probe/summary.json + summary.md.
 // One emulator runs one page at a time (a device lock, shared with the recorder).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAGES, SKIP_RECORDING } from '../autorecorder/config/pages.config';
 import { runAndroidChat } from '../autorecorder/actions/android.actions';
-import { deviceOnline, logcat, screencap, SERIAL } from '../autorecorder/actions/adb';
+import { deviceOnline, dump, logcat, screencap, SERIAL } from '../autorecorder/actions/adb';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'autorecorder', 'videos', 'probe');
@@ -51,6 +51,7 @@ async function probeOnce(p: (typeof PAGES)[number]): Promise<Run> {
     failures.push(`probe step failed: ${e instanceof Error ? e.message : String(e)}`.slice(0, 500));
   }
   try { fs.writeFileSync(path.join(dir, 'final.png'), screencap()); } catch {}
+  try { fs.writeFileSync(path.join(dir, 'ui.xml'), dump().xml); } catch {}
   try {
     const log = logcat();
     fs.writeFileSync(path.join(dir, 'logcat.txt'), log);

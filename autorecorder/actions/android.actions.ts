@@ -42,7 +42,7 @@ function shot(name: string, nodes?: UiNode[]): void {
   const dir = process.env.PROBE_SHOT_DIR;
   if (!dir) return;
   try { writeFileSync(join(dir, `${name}.png`), screencap()); } catch {}
-  if (nodes) try { writeFileSync(join(dir, `${name}.nodes.json`), JSON.stringify(nodes.filter((n) => n.text || n.desc || n.cls.endsWith('EditText')), null, 1)); } catch {}
+  if (nodes) try { writeFileSync(join(dir, `${name}.nodes.json`), JSON.stringify(nodes, null, 1)); } catch {}
 }
 
 /**
@@ -199,6 +199,18 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
         screen = dump();
         if (texts(screen.nodes).some((t) => METRO_DOWN.test(t))) { await reopen(page, config.id, cfg, ctx); screen = dump(); }
       }
+      // The Metro banner can also come up only after the composer did (the dev client lost Metro while the
+      // page loaded): settle a few seconds, then restart the app on the page and wait again, up to 2 times.
+      for (let r = 0; r < 2; r++) {
+        await sleep(4000);
+        screen = dump();
+        if (!texts(screen.nodes).some((t) => METRO_DOWN.test(t))) break;
+        log('metro disconnected after load, restarting the app on the page', `retry ${r + 1}`);
+        await reopen(page, config.id, cfg, ctx);
+        screen = dump();
+        const until2 = Date.now() + 90_000;
+        while (!screen.nodes.some((n) => n.cls.endsWith('EditText')) && Date.now() < until2) { await sleep(2000); screen = dump(); }
+      }
     }
     const t0 = Date.now(); // the reply timeout starts once the page is up
     const { w, h } = deviceSize(screen.nodes);
@@ -262,6 +274,13 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
     const alive = appAlive();
     const red = finalTexts.filter(isRedbox);
     const fresh = finalTexts.filter((t) => !baseline.includes(t) && t !== cfg.prompt && !/^(Send|↑|Stop|Replying\.\.\.)$/.test(t));
+    // A system dialog from the keyboard ("Allow Gboard to record audio?") means the Send tap landed on the
+    // keyboard's mic key, not the app: the prompt was never sent. Harness trouble, never a reply.
+    const imeDialog = finalTexts.find((t) => /^Allow .+ to record audio\?$/i.test(t));
+    if (imeDialog) {
+      ctx.fail(`The Send tap hit the keyboard (system dialog "${imeDialog}"): set hideKeyboardBeforeSend for this page`);
+      try { sh('input keyevent 4'); } catch {}
+    }
 
     void checkpoint('app-alive', 'app process still running', () => alive);
     void checkpoint('no-redbox', 'no red box on screen', () => red.length === 0);
@@ -269,7 +288,7 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
     if (red.length) { if (page) mark('error', red[0]); ctx.fail(`Red box on screen: ${red.slice(0, 3).join(' | ')}`); }
     if (sent) {
       void checkpoint('reply', 'new text on screen after the prompt', () => fresh.join(' | ').slice(0, 300) || null);
-      if (!fresh.length && !red.length) ctx.fail('The agent never replied (screen unchanged after sending the prompt)');
+      if (!fresh.length && !red.length && !imeDialog) ctx.fail('The agent never replied (screen unchanged after sending the prompt)');
     }
     if (cfg.expect && sent && !red.length) {
       const hit = finalTexts.some((t) => t.toLowerCase().includes(cfg.expect!.toLowerCase()));

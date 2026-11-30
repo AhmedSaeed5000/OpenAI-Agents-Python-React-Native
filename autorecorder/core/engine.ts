@@ -428,7 +428,7 @@ async function dismissNextIssues(page: Page): Promise<void> {
  * `prefers-color-scheme` then turns its page background near-black: create-next-app's globals.css
  * sets `--background: #0a0a0a` in dark mode while CopilotChat stays light and only as tall as its
  * content. The clip showed a white strip at the top and ~80% black below for the whole demo
- * (LANGGRAPH-react-13-Components, ANTIGRAVITY-react-08/09, LANGGRAPH-react-29). It
+ * (Components and generative-UI pages on several frameworks). It
  * looked like a partial paint but was the app's own dark-mode page under a light chat.
  * A reader opening the app with default OS settings sees it light, and `probe` (no colorScheme)
  * already sees it light, so the demo origin is filmed light. `QA_DEMO_COLOR_SCHEME=dark|light|keep`
@@ -952,7 +952,7 @@ export class RecordingEngine {
 
     // Bounded, because unbounded it can hang the whole run. `unroute` waits for
     // in-flight handlers of the route it removes, and after some doc pages one
-    // never settles: seen 4/4 on the Learning page, whose Loom embed is the one
+    // never settles: seen 4/4 on the Learning page, whose embedded video is the one
     // thing it has that the others don't. The IDE window is finished with by
     // now either way, and a leftover handler on a URL nothing else requests is
     // harmless.

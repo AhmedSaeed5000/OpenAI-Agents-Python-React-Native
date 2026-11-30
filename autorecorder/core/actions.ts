@@ -119,8 +119,8 @@ export async function waitForAgentResponseCompletion(
   const consoleSince = consoleMark(page);
   const baseCount = initialMessageCount ?? 0;
   const observed: ReplyObservation = { startedAfterMs: 0, chars: 0, streamTimedOut: false };
-  // A reply can be only a generative-UI card or frame, with no assistant text (AG2/Antigravity
-  // generative-UI pages): waiting for text alone sat out the whole start window on a
+  // A reply can be only a generative-UI card or frame, with no assistant text (some
+  // frameworks' generative-UI pages): waiting for text alone sat out the whole start window on a
   // card that was already on screen. Surfaces/frames present before the prompt don't count.
   const uiBase = await page
     .evaluate((surfaceSel) => document.querySelectorAll(surfaceSel).length + document.querySelectorAll('iframe').length, SURFACE_SELECTOR)
@@ -206,7 +206,7 @@ export async function waitForAgentResponseCompletion(
       }
     }
     // The chat said it was running and has stopped, with nothing on screen: the run ended empty.
-    // Waiting out the rest of the start window only froze the clip (Antigravity Surfaces/Theming,
+    // Waiting out the rest of the start window only froze the clip (Surfaces/Theming pages,
     // 108-118 s of still screen). Pages without a run flag keep the full window.
     if (status.busy) { sawBusy = true; idleSince = 0; }
     else if (sawBusy) {
