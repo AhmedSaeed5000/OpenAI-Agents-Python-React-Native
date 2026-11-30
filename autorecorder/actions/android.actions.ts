@@ -45,6 +45,19 @@ function shot(name: string, nodes?: UiNode[]): void {
   if (nodes) try { writeFileSync(join(dir, `${name}.nodes.json`), JSON.stringify(nodes.filter((n) => n.text || n.desc || n.cls.endsWith('EditText')), null, 1)); } catch {}
 }
 
+/**
+ * React Native's LogBox warning toast ("Open debugger to view warnings.", here the dev client's own "Cannot
+ * connect to Metro" notice) sits over the bottom of the screen and its wrapper takes the taps meant for a
+ * composer at the bottom edge. Close it with its x, as a person would.
+ */
+async function dismissWarningToast(): Promise<void> {
+  const toast = dump().nodes.find((n) => n.cls.endsWith('ViewGroup') && /open debugger to view (warnings|errors)/i.test(n.desc || n.text));
+  if (!toast) return;
+  const [x1, y1, x2, y2] = toast.bounds;
+  tapXY(x2 - 22, Math.round((y1 + y2) / 2)); log('tap', 'close the warning toast');
+  await sleep(1000);
+}
+
 const METRO_DOWN = /cannot connect to metro|disconnected from metro|fast refresh disconnected|unable to load script|development server returned response error/i;
 
 function findText(nodes: UiNode[], label: string): UiNode | undefined {
@@ -206,6 +219,7 @@ export async function runAndroidChat(page: Page | null, config: Pick<PageRecordC
         if (cfg.hideKeyboardBeforeSend && /mInputShown=true/.test(sh('dumpsys input_method'))) {
           sh('input keyevent 4'); log('key', 'back (hide keyboard before send)'); await sleep(1200);
         }
+        await dismissWarningToast();
         screen = dump();
         const label = cfg.tap!;
         const btn = byLabel(screen.nodes, label) ?? byLabel(screen.nodes, label === 'Send' ? '↑' : 'Send');
