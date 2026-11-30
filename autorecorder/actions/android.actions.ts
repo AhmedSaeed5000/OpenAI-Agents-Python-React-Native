@@ -47,11 +47,11 @@ function shot(name: string, nodes?: UiNode[]): void {
 
 /**
  * React Native's LogBox warning toast ("Open debugger to view warnings.", here the dev client's own "Cannot
- * connect to Metro" notice) sits over the bottom of the screen and its wrapper takes the taps meant for a
+ * connect to Metro" notice; an error toast is never closed) sits over the bottom of the screen and its wrapper takes the taps meant for a
  * composer at the bottom edge. Close it with its x, as a person would.
  */
 async function dismissWarningToast(): Promise<void> {
-  const toast = dump().nodes.find((n) => n.cls.endsWith('ViewGroup') && /open debugger to view (warnings|errors)/i.test(n.desc || n.text));
+  const toast = dump().nodes.find((n) => n.cls.endsWith('ViewGroup') && /open debugger to view warnings/i.test(n.desc || n.text));
   if (!toast) return;
   const [x1, y1, x2, y2] = toast.bounds;
   tapXY(x2 - 22, Math.round((y1 + y2) / 2)); log('tap', 'close the warning toast');
