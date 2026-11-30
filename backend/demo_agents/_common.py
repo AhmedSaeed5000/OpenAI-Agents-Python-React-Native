@@ -3,7 +3,7 @@
 # keyword arguments the snippets pass (e.g. parallel_tool_calls=False).
 from agents import ModelSettings
 
-MODEL = "gpt-4.1-mini"  # ADDED: the doc never says which model MODEL is
+MODEL = "gpt-6-luna"  # ADDED: the doc never says which model MODEL is
 
 
 def chat_settings(**kwargs) -> ModelSettings:  # ADDED
