@@ -11,7 +11,9 @@
   "react": "19.3.0",
   "expo": "58.0.26",
   "openai-agents": "0.25.0",
-  "ag-ui-openai-agents": "0.2.0"
+  "ag-ui-openai-agents": "0.2.0",
+  "@babel/core": "7.29.16",
+  "react-native-worklets": "0.14.0"
  },
  "testedContext": {
   "os": "Microsoft Windows 11 Pro",
@@ -39,9 +41,13 @@
    "child": false,
    "docPath": "prebuilt-components",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    14
+   ],
+   "notes": [
+    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+   ],
    "links": []
   },
   {
@@ -52,9 +58,13 @@
    "child": false,
    "docPath": "custom-look-and-feel/markdown",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    14
+   ],
+   "notes": [
+    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+   ],
    "links": []
   },
   {
@@ -91,9 +101,13 @@
    "child": false,
    "docPath": "frontend-tools",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    14
+   ],
+   "notes": [
+    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+   ],
    "links": []
   },
   {
@@ -104,9 +118,13 @@
    "child": false,
    "docPath": "generative-ui/tool-based",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    14
+   ],
+   "notes": [
+    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+   ],
    "links": []
   },
   {
@@ -117,9 +135,13 @@
    "child": false,
    "docPath": "generative-ui/tool-rendering",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    14
+   ],
+   "notes": [
+    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+   ],
    "links": []
   },
   {
@@ -132,10 +154,11 @@
    "reachable": "sidebar",
    "status": "❌",
    "findings": [
-    1
+    1,
+    14
    ],
    "notes": [
-    "Issue: the chat uses a researcher agent writing status/draft/total; no such agent is given, the backend shown is the notes agent."
+    "Issue: no researcher agent given, progress stays Idle; replies also crash (worklets, Babel 7.29.16)."
    ],
    "links": []
   },
@@ -147,9 +170,13 @@
    "child": false,
    "docPath": "shared-state",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    14
+   ],
+   "notes": [
+    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+   ],
    "links": []
   },
   {
@@ -173,9 +200,13 @@
    "child": false,
    "docPath": "shared-state/streaming",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    14
+   ],
+   "notes": [
+    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+   ],
    "links": []
   },
   {
@@ -186,9 +217,13 @@
    "child": false,
    "docPath": "shared-state/agent-readonly",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    14
+   ],
+   "notes": [
+    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+   ],
    "links": []
   },
   {
@@ -199,9 +234,13 @@
    "child": false,
    "docPath": "human-in-the-loop",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    15
+   ],
+   "notes": [
+    "Issue: tapping a slot does nothing, no confirmation and no request back to the agent."
+   ],
    "links": []
   },
   {
@@ -242,9 +281,13 @@
    "child": false,
    "docPath": "human-in-the-loop/governed-actions",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
-   "notes": [],
+   "status": "❌",
+   "findings": [
+    14
+   ],
+   "notes": [
+    "Issue: every reply crashes, [Worklets] remote function error from remend with today's Babel 7.29.16."
+   ],
    "links": []
   },
   {
@@ -272,10 +315,11 @@
    "reachable": "sidebar",
    "status": "❌",
    "findings": [
-    2
+    2,
+    14
    ],
    "notes": [
-    "Issue: no React Native frontend for the delegation log; the page ends before any app code."
+    "Issue: no React Native frontend for the delegation log (web code only); replies crash too."
    ],
    "links": []
   },
