@@ -38,17 +38,35 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8323 | Deep Agents server (`langgraph dev`, backend/langgraph.json), one graph per agent |
 |  | 8329 | device mirror (autorecorder/actions/android-mirror.ts, started by the recorder): the emulator screen as the demo window |
 | copilotkit-langgraph-python-react (`langgraph-python/react`) | 3150 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
-|  | 8151 | quickstart agent |
-|  | 8152 | page agents group A |
-|  | 8153 | page agents group B |
-|  | 8154 | page agents group C |
+|  | 8151 | quickstart agent (backend/main.py, FastAPI tab) |
+|  | 8152 | page agents group A (backend/a, langgraph dev; also the quickstart LangSmith-tab sample_agent) |
+|  | 8153 | page agents group B (backend/b, langgraph dev) |
+|  | 8154 | page agents group C (backend/c, langgraph dev) |
 | copilotkit-langgraph-typescript-react (`langgraph-typescript/react`) | 3160 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
-|  | 8161 | quickstart agent |
-|  | 8162 | page agents group A |
-|  | 8163 | page agents group B |
-|  | 8164 | page agents group C |
+|  | 8161 | quickstart agent (agent/, LangGraph CLI) |
+|  | 8162 | page agents group A (agent/group-a, LangGraph CLI) |
+|  | 8163 | page agents group B (agent/group-b, LangGraph CLI) |
+|  | 8164 | page agents group C (agent/group-c, LangGraph CLI) |
 | copilotkit-ag2-react (`ag2/react`) | 3170 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
 |  | 8171 | quickstart agent |
 |  | 8172 | page agents group A |
 |  | 8173 | page agents group B |
 |  | 8174 | page agents group C |
+| copilotkit-agno-react (`agno/react`) | 3180 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8181 | quickstart agent (backend/main.py) |
+|  | 8182 | page agents group A: chat, look and feel, threads, frontend tools |
+|  | 8183 | page agents group B: generative UI |
+|  | 8184 | page agents group C: shared state, HITL, WebMCP, sub-agents |
+| copilotkit-google-adk-react (`google-adk/react`) | 3190 | frontend (Next.js; Copilot Runtime at /api/copilotkit) |
+|  | 8191 | quickstart agent (backend/main.py) |
+|  | 8192 | page agents group A: chat, look and feel, threads, frontend tools |
+|  | 8193 | page agents group B: generative UI |
+|  | 8194 | page agents group C: shared state, HITL, WebMCP, sub-agents |
+| copilotkit-ag2-angular (`ag2/angular`) | 4310 | frontend (ng serve) |
+|  | 4311 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8410 | Copilot Runtime (frontend/server.ts), /threads mount |
+|  | 8411 | agent server (backend/agent_server.py), one AG-UI endpoint per agent |
+| copilotkit-agno-angular (`agno/angular`) | 4320 | frontend (ng serve) |
+|  | 4321 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 8420 | Copilot Runtime (frontend/server.ts), /threads mount |
+|  | 8421 | agent server (backend/agent_server.py), one AG-UI endpoint per agent |
