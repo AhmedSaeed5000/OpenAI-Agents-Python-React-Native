@@ -154,13 +154,6 @@
    ]
   },
   {
-   "url": "/react-native/openai-agents-python/webmcp",
-   "name": "WebMCP",
-   "group": [
-    "Interactivity"
-   ]
-  },
-  {
    "url": "/react-native/openai-agents-python/multi-agent/subagents",
    "name": "Sub-agents",
    "group": [
@@ -439,14 +432,6 @@
    "group": [
     "Backend",
     "Deployment"
-   ]
-  },
-  {
-   "url": "/react-native/openai-agents-python/inspector",
-   "name": "Inspector",
-   "group": [
-    "Backend",
-    "Debugging"
    ]
   },
   {

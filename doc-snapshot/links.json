@@ -1,6 +1,6 @@
 {
  "root": "react-native/openai-agents-python",
- "savedAt": "2026-11-29",
+ "savedAt": "2026-12-10",
  "pages": {
   "/react-native/openai-agents-python/generative-ui": [
    "/react-native/openai-agents-python/custom-look-and-feel/headless-ui",
@@ -20,14 +20,10 @@
    "/react-native/openai-agents-python/human-in-the-loop",
    "/react-native/openai-agents-python/quickstart"
   ],
-  "/react-native/openai-agents-python/webmcp": [
-   "/react-native/openai-agents-python/frontend-tools"
-  ],
   "/react-native/openai-agents-python": [
    "/react-native/openai-agents-python/backend/copilot-runtime",
    "/react-native/openai-agents-python/build-with-agents",
-   "/react-native/openai-agents-python/cli",
-   "/react-native/openai-agents-python/inspector"
+   "/react-native/openai-agents-python/cli"
   ],
   "/react-native/openai-agents-python/community-frameworks": [],
   "/react-native/openai-agents-python/custom-look-and-feel/markdown": [
@@ -100,30 +96,13 @@
    "/react-native/openai-agents-python/human-in-the-loop",
    "/react-native/openai-agents-python/human-in-the-loop/useInterrupt"
   ],
-  "/react-native/openai-agents-python/inspector": [
-   "/react-native/openai-agents-python/AG-UI-Streams",
-   "/react-native/openai-agents-python/agent-config",
-   "/react-native/openai-agents-python/agentic-protocols/ag-ui",
-   "/react-native/openai-agents-python/backend/copilot-runtime",
-   "/react-native/openai-agents-python/backend/runtime-endpoints",
-   "/react-native/openai-agents-python/frontend-tools",
-   "/react-native/openai-agents-python/intelligence/overview",
-   "/react-native/openai-agents-python/intelligence/quickstart",
-   "/react-native/openai-agents-python/learning",
-   "/react-native/openai-agents-python/quickstart",
-   "/react-native/openai-agents-python/shared-state",
-   "/react-native/openai-agents-python/shared-state/agent-readonly",
-   "/react-native/openai-agents-python/troubleshooting/debug-mode",
-   "/react-native/openai-agents-python/vs-code-extension"
-  ],
   "/react-native/openai-agents-python/runtime-server-adapter": [
    "/react-native/openai-agents-python/intelligence/quickstart"
   ],
   "/react-native/openai-agents-python/quickstart": [
    "/react-native/openai-agents-python/backend/copilot-runtime",
    "/react-native/openai-agents-python/build-with-agents",
-   "/react-native/openai-agents-python/cli",
-   "/react-native/openai-agents-python/inspector"
+   "/react-native/openai-agents-python/cli"
   ],
   "/react-native/openai-agents-python/vs-code-extension": [
    "/react-native/openai-agents-python/troubleshooting/event-inspector"

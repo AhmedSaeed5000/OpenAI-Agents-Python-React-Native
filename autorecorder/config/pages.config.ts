@@ -4,7 +4,7 @@
  * The route is the mirror's query (`?page=<id>`): actions/android.actions.ts opens that page's screen
  * on the emulator (copilotqa://page/<id>) and the demo window (actions/android-mirror.ts) shows it.
  * Prompts, send labels and extra steps come from tools/probe-prompts.json at take time.
- * Not registered (N/A on React Native, no screen): Pausing the Agent for Input, Headless Interrupts, WebMCP.
+ * Not registered (N/A on React Native, no screen): Pausing the Agent for Input, Headless Interrupts.
  */
 import { definePages } from '../core/types';
 

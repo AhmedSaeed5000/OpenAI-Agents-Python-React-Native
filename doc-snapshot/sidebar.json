@@ -1,6 +1,6 @@
 {
  "root": "react-native/openai-agents-python",
- "savedAt": "2026-11-29",
+ "savedAt": "2026-12-10",
  "pages": [
   {
    "url": "/react-native/openai-agents-python",
@@ -28,11 +28,6 @@
    "group": "Generative UI"
   },
   {
-   "url": "/react-native/openai-agents-python/webmcp",
-   "name": "WebMCP",
-   "group": "Interactivity > Human-in-the-loop"
-  },
-  {
    "url": "/react-native/openai-agents-python/multi-agent/subagents",
    "name": "Sub-agents",
    "group": "Agent capabilities"
@@ -53,16 +48,6 @@
    "group": "Basics > Chat"
   },
   {
-   "url": "/react-native/openai-agents-python/custom-look-and-feel/markdown",
-   "name": "Markdown Rendering",
-   "group": "Basics > Custom Look and Feel"
-  },
-  {
-   "url": "/react-native/openai-agents-python/custom-look-and-feel/headless-ui",
-   "name": "Headless UI",
-   "group": "Basics > Custom Look and Feel"
-  },
-  {
    "url": "/react-native/openai-agents-python/multimodal-attachments",
    "name": "Multimodal Attachments",
    "group": "Basics > Custom Look and Feel"
@@ -81,6 +66,16 @@
    "url": "/react-native/openai-agents-python/generative-ui/state-rendering",
    "name": "State Rendering",
    "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/react-native/openai-agents-python/custom-look-and-feel/markdown",
+   "name": "Markdown Rendering",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/react-native/openai-agents-python/custom-look-and-feel/headless-ui",
+   "name": "Headless UI",
+   "group": "Basics > Custom Look and Feel"
   },
   {
    "url": "/react-native/openai-agents-python/shared-state",
@@ -121,11 +116,6 @@
    "url": "/react-native/openai-agents-python/human-in-the-loop/governed-actions",
    "name": "Governed Action Approval UI",
    "group": "Interactivity > Human-in-the-loop"
-  },
-  {
-   "url": "/react-native/openai-agents-python/inspector",
-   "name": "Inspector",
-   "group": "Backend > Debugging"
   },
   {
    "url": "/react-native/openai-agents-python/vs-code-extension",

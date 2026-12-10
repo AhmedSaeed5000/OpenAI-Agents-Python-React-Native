@@ -28,3 +28,14 @@ What each `drift.mjs --sync` took into the snapshot (newest first).
 - runtime-server-adapter: NEW new (+1021 / -0)
 - inspector: NEW new (+360 / -0)
 - sidebar: baseline saved (35 pages)
+
+## 2026-12-10 (quickstart, human-in-the-loop/governed-actions, shared-state/agent-readonly, shared-state/streaming)
+
+## 2026-12-10 (nav)
+
+- sidebar: added none; removed /react-native/openai-agents-python/webmcp, /react-native/openai-agents-python/inspector
+
+- shared-state/streaming: LOW prose (+2 / -2)
+- human-in-the-loop/governed-actions: LOW prose (+1 / -1)
+- quickstart: LOW prose (+1 / -1)
+- shared-state/agent-readonly: LOW prose (+1 / -1)
