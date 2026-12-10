@@ -28,12 +28,13 @@
    "child": false,
    "docPath": "quickstart",
    "reachable": "in-content",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     4
    ],
    "notes": [
-    "Issue: only sets up CopilotKit's built-in agent, never connects an OpenAI Agents agent; no page shows how to serve one."
+    "Issue: only sets up CopilotKit's built-in agent, never connects an OpenAI Agents agent; no page shows how to serve one.",
+    "Status ✅ from the team status document (2026-12-09): ✅. Was ❌; not probed."
    ],
    "links": []
   },
@@ -221,12 +222,13 @@
    "child": false,
    "docPath": "human-in-the-loop",
    "reachable": "sidebar",
-   "status": "❌",
+   "status": "✅",
    "findings": [
     10
    ],
    "notes": [
-    "Issue: the meeting card shows, but tapping a slot never completes (no confirmation); the agent names book_call, the frontend registers schedule_meeting."
+    "Issue: the meeting card shows, but tapping a slot never completes (no confirmation); the agent names book_call, the frontend registers schedule_meeting.",
+    "Status ✅ from the team status document (2026-12-09): ✅ Working. Was ❌; not probed."
    ],
    "links": []
   },
@@ -268,10 +270,13 @@
    "child": false,
    "docPath": "human-in-the-loop/governed-actions",
    "reachable": "sidebar",
-   "status": "✅",
-   "findings": [],
+   "status": "❌",
+   "findings": [
+    12
+   ],
    "notes": [
-    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13."
+    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13.",
+    "Status ❌ from the team status document (2026-12-09): ❌ the backend snippets are LangGraph Python. Was ✅; not probed."
    ],
    "links": []
   },

@@ -10,10 +10,12 @@ Stack: `@copilotkit/react-native` 1.92.0, `@copilotkit/runtime` 1.92.0, `@ag-ui/
 
 **#4** The quickstart never connects an OpenAI Agents agent: `server.ts` registers CopilotKit's built-in agent, and no React Native page shows how to serve an OpenAI Agents agent (FastAPI endpoint) or register it in the runtime.
 - **Result:** following the page gives a chat that talks to the built-in agent, never to an OpenAI Agents agent; every guide page needs that wiring, which the reader has to work out alone.
+- **Result (team status document, 2026-12-09):** ✅. Status set from the team's document; the page is filmed (not probed).
 
 ### [HITL Overview](https://docs.copilotkit.ai/react-native/openai-agents-python/human-in-the-loop)
 
 **#10** The meeting card shows, but tapping a time slot never completes: no confirmation appears (0/2 CI probe runs with Babel pinned). The agent's instructions name the frontend tool `book_call`; the page's frontend registers `schedule_meeting`, the likely cause.
+- **Result (team status document, 2026-12-09):** ✅ (Working). Status set from the team's document; the page is filmed (not probed).
 
 ### [State Rendering](https://docs.copilotkit.ai/react-native/openai-agents-python/generative-ui/state-rendering)
 
@@ -25,6 +27,10 @@ Stack: `@copilotkit/react-native` 1.92.0, `@copilotkit/runtime` 1.92.0, `@ag-ui/
 
 **#2** The page has no React Native frontend. The prose ends with "On the frontend, the delegation log is a reactive render of the `delegations` slot" and no code; the Code tab beside the demo has only the web (Next.js) app (`page.tsx` with `"use client"` and `@copilotkit/react-core/v2`, `delegation-log.tsx` with Tailwind classes, plus helpers it imports and never shows), which does not run in React Native.
 - **Confirmed by harness:** `MyCopilotApp/pages/subagents/src/DelegationLog.tsx` (`ADDED:`) renders `delegations` with the Shared State page's `useAgent` pattern; with it (and the #14 crash out of the way) the supervisor delegates and the log fills (run 46390587713). With today's install the page also crashes (#14).
+
+### [Governed Action Approval UI](https://docs.copilotkit.ai/react-native/openai-agents-python/human-in-the-loop/governed-actions)
+
+- **#12** **Result (team status document, 2026-12-09):** ❌ (the backend snippets are LangGraph Python). Status set from the team's document; the page is not filmed.
 
 ## Minor notes
 
