@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/react-native/openai-agents-python, found by following each page verbatim in this harness and probing every page on an Android emulator in CI (`mode=probe`, 2 runs for every failing page).
 
-Stack: `@copilotkit/react-native` 1.90.2, `@copilotkit/runtime` 1.90.2, `@ag-ui/client` 1.0.5, React Native 0.88.1 (React Native CLI), React 19.3.0, Expo 58.0.26 (Expo modules), `react-native-streamdown` 0.3.0, `react-native-worklets` 0.14.0, `react-native-reanimated` 4.8.0, `@babel/core` / `@babel/traverse` 7.29.16 (the app template's `^7.25.2`) · `openai-agents` 0.25.0, `ag-ui-openai-agents` 0.2.0, FastAPI 0.165.0 · Node 26.7.0, npm 12, Python 3.13.15 · Android emulator API 36 (x86_64) · Microsoft Windows 11 Pro · docs snapshot 2026-11-30.
+Stack: `@copilotkit/react-native` 1.92.0, `@copilotkit/runtime` 1.92.0, `@ag-ui/client` 1.0.5, React Native 0.88.1 (React Native CLI), React 19.3.0, Expo 58.0.26 (Expo modules), `react-native-streamdown` 0.3.0, `react-native-worklets` 0.14.1, `react-native-reanimated` 4.8.1, `@babel/core` / `@babel/traverse` 7.29.16 (the app template's `^7.25.2`) · `openai-agents` 0.27.0, `ag-ui-openai-agents` 0.2.0, FastAPI 0.166.0 · Node 26.7.0, npm 12, Python 3.13.15 · Android emulator API 36 (x86_64) · Microsoft Windows 11 Pro · docs snapshot 2026-12-10.
 
 ## Dev blockers
 
