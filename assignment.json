@@ -4,8 +4,8 @@
  "repo": "openai-agents-python-react-native",
  "docBase": "https://docs.copilotkit.ai/react-native/openai-agents-python/",
  "versions": {
-  "@copilotkit/react-native": "1.93.0",
-  "@copilotkit/runtime": "1.93.0",
+  "@copilotkit/react-native": "1.93.1",
+  "@copilotkit/runtime": "1.93.1",
   "@ag-ui/client": "1.0.5",
   "react-native": "0.88.1",
   "react": "19.3.0",
