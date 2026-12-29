@@ -11,7 +11,9 @@
 //     -> <out>/resolved/<dir>/package.json + package-lock.json | uv.lock (+ pyproject.toml if raised)
 //        (copied over the checkout by each record shard before it installs)
 //        <out>/versions.json, <out>/versions.md   (committed vs installed vs latest)
-// Exit 0 always; a dir that fails to resolve keeps its committed files (said in versions.md).
+// Exit 1 when a dir can't be resolved at latest (or an npm latest lookup fails): the run must stop, never
+// film the committed versions unnoticed. versions.md / versions.json are still written, with the reason.
+// To film the committed versions on purpose, dispatch with use_lockfile=true (this script is then skipped).
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
@@ -67,8 +69,13 @@ async function npmLatest(names) {
   return out;
 }
 
-const rows = [], notes = [];
-const errText = (e) => String(e.stderr || e.message).split("\n").filter(Boolean).slice(-2).join(" ").slice(0, 200);
+const rows = [], notes = [], failures = [];
+const fail = (msg) => { notes.push(msg); failures.push(msg); };
+const errText = (e) => {
+  const lines = String(e.stderr || e.message).split("\n").map((l) => l.replace(/^npm (error|ERR!)\s*/, "").trim()).filter(Boolean);
+  const why = lines.filter((l) => /^(ERESOLVE|Found:|peer |ETARGET|notarget|E\d{3}\b)/.test(l)); // the clash itself, not npm's log path
+  return (why.length ? why.slice(0, 4) : lines.slice(-2)).join(" | ").slice(0, 400);
+};
 for (const dir of list(args.npm)) {
   const lock = path.join(dir, "package-lock.json"), pj = path.join(dir, "package.json");
   if (!fs.existsSync(pj)) { notes.push(`${dir}: no package.json, skipped`); continue; }
@@ -83,7 +90,7 @@ for (const dir of list(args.npm)) {
   const pinned = {};
   for (const n of want) {
     const v = lat.get(n);
-    if (!v) { notes.push(`${dir}: ${n}: npm latest lookup failed, kept the range ${direct[n]}`); continue; }
+    if (!v) { fail(`${dir}: ${n}: npm latest lookup failed, kept the range ${direct[n]}`); continue; }
     for (const sec of ["dependencies", "devDependencies"]) if (pkg[sec]?.[n]) pkg[sec][n] = v;
     pinned[n] = v;
   }
@@ -94,7 +101,7 @@ for (const dir of list(args.npm)) {
     run("npm install --package-lock-only --ignore-scripts --no-audit --no-fund", dir);
   } catch (e) {
     restore();
-    notes.push(`${dir}: resolve with CopilotKit/AG-UI latest failed, the committed package.json + lockfile are used (${errText(e)})`);
+    fail(`${dir}: npm can't install CopilotKit/AG-UI latest with this package.json (${errText(e)})`);
     continue;
   }
   const after = npmVersions(lock);
@@ -137,7 +144,7 @@ for (const dir of list(args.uv)) {
     }
   } catch (e) {
     restore();
-    notes.push(`${dir}: uv resolve with CopilotKit/AG-UI latest failed, the committed pyproject.toml + uv.lock are used (${errText(e)})`);
+    fail(`${dir}: uv can't resolve CopilotKit/AG-UI latest with this pyproject.toml (${errText(e)})`);
     continue;
   }
   const after = uvVersions(lock);
@@ -183,4 +190,5 @@ if (notes.length) md += `\n${notes.map((n) => `- ${n}`).join("\n")}\n`;
 md += `\nThe CI files are in \`resolved/\` of this run. Commit them (package.json with its lockfile) after the review so tomorrow compares against today.\n`;
 fs.writeFileSync(path.join(OUT, "versions.md"), md);
 console.log(md);
-process.exit(0);
+for (const f of failures) console.log(`::error title=Latest versions not installable::${f}. Fix the version ranges, or dispatch with use_lockfile=true to use the committed versions.`);
+process.exit(failures.length ? 1 : 0);

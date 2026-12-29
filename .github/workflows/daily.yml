@@ -98,7 +98,8 @@ jobs:
         if: ${{ !inputs.use_lockfile }}
         env:
           UV_PYTHON_DOWNLOADS: never
-        run: node .qa/tools/versions.mjs --npm=MyCopilotApp --uv=backend --out=plan-out || echo "::warning::versions step crashed; shards install the committed lockfiles"
+        # Fails the run when latest can't be installed: no silent fallback to the committed lockfiles (use_lockfile=true skips this step).
+        run: node .qa/tools/versions.mjs --npm=MyCopilotApp --uv=backend --out=plan-out
       - name: Restore page durations from earlier runs (shard balancing)
         uses: actions/cache/restore@v4
         with:
