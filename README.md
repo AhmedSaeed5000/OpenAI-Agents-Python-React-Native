@@ -6,7 +6,7 @@ QA harness for https://docs.copilotkit.ai/react-native/openai-agents-python. Eve
 
 ```
 MyCopilotApp/   the app from the quickstart's `npx @react-native-community/cli init MyCopilotApp`
-  index.js, server.ts         the quickstart, verbatim (server.ts = the quickstart's Copilot Runtime, 8301)
+  index.js, server.ts         the quickstart (server.ts = its Copilot Runtime on the React quickstart's agent; doc version in doc-verbatim/, 8301)
   App.tsx, pages/index.ts     harness router: copilotqa://page/<id> opens pages/<id>/App.tsx
   pages/<id>/                 one folder per doc page (its App.tsx and src/ files)
   runtime/pages-server.ts     page runtimes (8302): each guide page's Python agent as `default`

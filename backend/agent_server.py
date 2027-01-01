@@ -12,10 +12,13 @@ from c_hitl import hitl_in_chat_agent
 from c_shared_state import shared_state_read_write_agent
 from c_shared_state_streaming import DocumentStreamingAgent, shared_state_streaming_agent
 from c_subagents import subagents_agent
+from quickstart_agent import agent as quickstart_agent
 from a_programmatic_control import app as programmatic_control_app
 
 app = FastAPI()
 
+# React quickstart agent: Quickstart, Prebuilt Components, Markdown, Headless UI, Multimodal, Render agent state.
+add_openai_agents_fastapi_endpoint(app, quickstart_agent, "/quickstart")
 # Frontend Tools shows gen_ui_tool_based.py (the Components as Tools agent) as its agent.
 add_openai_agents_fastapi_endpoint(app, OpenAIAgentsAgent(gen_ui_tool_based_agent), "/frontend-tools")
 add_openai_agents_fastapi_endpoint(app, OpenAIAgentsAgent(gen_ui_tool_based_agent), "/tool-based")

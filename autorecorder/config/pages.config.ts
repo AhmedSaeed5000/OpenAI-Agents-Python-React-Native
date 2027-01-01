@@ -18,7 +18,8 @@ export const PAGES = definePages([
     ideFile: 'MyCopilotApp/package.json', startLine: 1, endLine: 64,
     extraTabs: [
       { filePath: 'MyCopilotApp/index.js', startLine: 1, endLine: 8 },
-      { filePath: 'MyCopilotApp/server.ts', startLine: 1, endLine: 26 },
+      { filePath: 'MyCopilotApp/server.ts', startLine: 1, endLine: 27 },
+      { filePath: 'backend/quickstart_agent.py', startLine: 1, endLine: 14 },
       { filePath: 'MyCopilotApp/pages/quickstart/App.tsx', startLine: 1, endLine: 16 },
       { filePath: 'MyCopilotApp/pages/quickstart/src/ChatScreen.tsx', startLine: 1, endLine: 82 },
     ],
@@ -28,6 +29,10 @@ export const PAGES = definePages([
     id: 'prebuilt-components', name: 'Prebuilt Components', videoName: 'PrebuiltComponents',
     docPath: 'prebuilt-components', route: '?page=prebuilt-components',
     ideFile: 'MyCopilotApp/pages/prebuilt-components/App.tsx', startLine: 1, endLine: 19,
+    extraTabs: [
+      { filePath: 'MyCopilotApp/server.ts', startLine: 1, endLine: 27 },
+      { filePath: 'backend/quickstart_agent.py', startLine: 1, endLine: 14 },
+    ],
     prompt: 'What can you do? Answer in one sentence.',
   },
   {
@@ -37,6 +42,8 @@ export const PAGES = definePages([
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/markdown/src/ChatScreen.tsx', startLine: 1, endLine: 49 },
       { filePath: 'MyCopilotApp/pages/markdown/App.tsx', startLine: 1, endLine: 17 },
+      { filePath: 'MyCopilotApp/server.ts', startLine: 1, endLine: 27 },
+      { filePath: 'backend/quickstart_agent.py', startLine: 1, endLine: 14 },
     ],
     prompt: 'Give me a short markdown list of three fruits with one bold word.',
   },
@@ -47,6 +54,8 @@ export const PAGES = definePages([
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/headless-ui/src/Suggestions.tsx', startLine: 1, endLine: 13 },
       { filePath: 'MyCopilotApp/pages/headless-ui/App.tsx', startLine: 1, endLine: 19 },
+      { filePath: 'MyCopilotApp/server.ts', startLine: 1, endLine: 27 },
+      { filePath: 'backend/quickstart_agent.py', startLine: 1, endLine: 14 },
     ],
     prompt: 'Say hello in one short sentence.',
   },
@@ -56,6 +65,8 @@ export const PAGES = definePages([
     ideFile: 'MyCopilotApp/pages/multimodal/src/ChatScreen.tsx', startLine: 1, endLine: 71,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/multimodal/App.tsx', startLine: 1, endLine: 17 },
+      { filePath: 'MyCopilotApp/server.ts', startLine: 1, endLine: 27 },
+      { filePath: 'backend/quickstart_agent.py', startLine: 1, endLine: 14 },
     ],
     prompt: 'What is in this picture?',
   },
@@ -114,6 +125,8 @@ export const PAGES = definePages([
     ideFile: 'MyCopilotApp/pages/rendering-in-app/src/TaskBoard.tsx', startLine: 1, endLine: 59,
     extraTabs: [
       { filePath: 'MyCopilotApp/pages/rendering-in-app/App.tsx', startLine: 1, endLine: 24 },
+      { filePath: 'MyCopilotApp/server.ts', startLine: 1, endLine: 27 },
+      { filePath: 'backend/quickstart_agent.py', startLine: 1, endLine: 14 },
     ],
     prompt: 'Add a task called "Write the launch post".',
   },

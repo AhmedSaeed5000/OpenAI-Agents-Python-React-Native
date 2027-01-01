@@ -1,13 +1,14 @@
 import { createServer } from "node:http";
-import { BuiltInAgent, CopilotRuntime } from "@copilotkit/runtime/v2";
+import { HttpAgent } from "@ag-ui/client"; // ADDED: as in the React quickstart
+import { CopilotRuntime } from "@copilotkit/runtime/v2"; // CHANGED: BuiltInAgent import removed
 import { createCopilotNodeListener } from "@copilotkit/runtime/v2/node";
 
 const runtime = new CopilotRuntime({
   agents: {
-    default: new BuiltInAgent({
-      model: "openai:gpt-6-luna",
-      prompt: "You are a helpful assistant for a React Native app.",
-    }),
+    // CHANGED: the doc registers CopilotKit's BuiltInAgent here (kept in doc-verbatim/server.ts). This is the
+    // React quickstart's OpenAI Agents agent (backend/quickstart_agent.py, https://docs.copilotkit.ai/openai-agents-python),
+    // under the id the React Native pages use (`default`), on the harness port.
+    default: new HttpAgent({ url: "http://localhost:8303/quickstart" }),
   },
 });
 

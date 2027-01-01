@@ -34,7 +34,8 @@
    ],
    "notes": [
     "Issue: only sets up CopilotKit's built-in agent, never connects an OpenAI Agents agent; no page shows how to serve one.",
-    "Status ✅ from the team status document (2026-12-09): ✅. Was ❌; not probed."
+    "Status ✅ from the team status document (2026-12-09): ✅. Was ❌; not probed.",
+    "Warning: this page doesn't define a OpenAI Agents agent. The demo uses the default agent from the React quickstart (2027-01-01; CopilotKit's built-in agent before)."
    ],
    "links": []
   },
@@ -47,9 +48,12 @@
    "docPath": "prebuilt-components",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    16
+   ],
    "notes": [
-    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13."
+    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13.",
+    "Warning: this page doesn't define a OpenAI Agents agent. The demo uses the default agent from the React quickstart (2027-01-01; CopilotKit's built-in agent before)."
    ],
    "links": []
   },
@@ -62,9 +66,12 @@
    "docPath": "custom-look-and-feel/markdown",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
+   "findings": [
+    16
+   ],
    "notes": [
-    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13."
+    "Note: today's Babel 7.29.16 crashes every reply (worklets); works with Babel pinned to 7.29.13.",
+    "Warning: this page doesn't define a OpenAI Agents agent. The demo uses the default agent from the React quickstart (2027-01-01; CopilotKit's built-in agent before)."
    ],
    "links": []
   },
@@ -77,8 +84,12 @@
    "docPath": "custom-look-and-feel/headless-ui",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [],
+   "findings": [
+    16
+   ],
+   "notes": [
+    "Warning: this page doesn't define a OpenAI Agents agent. The demo uses the default agent from the React quickstart (2027-01-01; CopilotKit's built-in agent before)."
+   ],
    "links": []
   },
   {
@@ -90,8 +101,12 @@
    "docPath": "multimodal-attachments",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [],
+   "findings": [
+    16
+   ],
+   "notes": [
+    "Warning: this page doesn't define a OpenAI Agents agent. The demo uses the default agent from the React quickstart (2027-01-01; CopilotKit's built-in agent before)."
+   ],
    "links": []
   },
   {
@@ -180,8 +195,13 @@
    "docPath": "shared-state/rendering-in-app",
    "reachable": "sidebar",
    "status": "✅",
-   "findings": [],
-   "notes": [],
+   "findings": [
+    15
+   ],
+   "notes": [
+    "Warning: this page doesn't define a OpenAI Agents agent. The demo uses the default agent from the React quickstart (2027-01-01; CopilotKit's built-in agent before).",
+    "Warning: the default agent can't read or update the `items` state (local run 2027-01-01); status to be decided by the owner after the 2027-01-01 recording."
+   ],
    "links": []
   },
   {
