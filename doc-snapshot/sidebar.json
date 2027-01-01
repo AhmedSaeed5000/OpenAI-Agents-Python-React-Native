@@ -1,6 +1,6 @@
 {
  "root": "react-native/openai-agents-python",
- "savedAt": "2026-12-21",
+ "savedAt": "2026-12-29",
  "pages": [
   {
    "url": "/react-native/openai-agents-python",
@@ -53,6 +53,16 @@
    "group": "Basics > Custom Look and Feel"
   },
   {
+   "url": "/react-native/openai-agents-python/custom-look-and-feel/markdown",
+   "name": "Markdown Rendering",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/react-native/openai-agents-python/custom-look-and-feel/headless-ui",
+   "name": "Headless UI",
+   "group": "Basics > Custom Look and Feel"
+  },
+  {
    "url": "/react-native/openai-agents-python/generative-ui/tool-based",
    "name": "Components as Tools",
    "group": "Generative UI > Controlled"
@@ -66,16 +76,6 @@
    "url": "/react-native/openai-agents-python/generative-ui/state-rendering",
    "name": "State Rendering",
    "group": "Generative UI > Controlled"
-  },
-  {
-   "url": "/react-native/openai-agents-python/custom-look-and-feel/markdown",
-   "name": "Markdown Rendering",
-   "group": "Basics > Custom Look and Feel"
-  },
-  {
-   "url": "/react-native/openai-agents-python/custom-look-and-feel/headless-ui",
-   "name": "Headless UI",
-   "group": "Basics > Custom Look and Feel"
   },
   {
    "url": "/react-native/openai-agents-python/shared-state",
